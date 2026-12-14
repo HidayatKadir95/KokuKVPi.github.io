@@ -6,7 +6,6 @@
   <title>Koko Central | Kolej Vokasional Puteri, Temerloh</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
-  <!-- Fon Korporat: Outfit (Tajuk) & Inter (Teks Badan & Jadual) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
@@ -76,7 +75,6 @@
   <!-- Sidebar Kiri -->
   <aside id="sidebar" class="sidebar-gradient text-white w-72 shrink-0 flex flex-col justify-between fixed lg:sticky top-0 left-0 h-screen z-50 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 shadow-2xl">
     <div class="p-6 overflow-y-auto">
-      <!-- Close button mobile -->
       <div class="flex justify-end lg:hidden mb-2">
         <button onclick="toggleMobileSidebar()" class="p-1.5 rounded-lg bg-white/10 text-slate-200" aria-label="Tutup Menu">
           <i data-lucide="x" class="w-5 h-5"></i>
@@ -86,7 +84,6 @@
       <!-- Logo & Nama Institusi -->
       <div class="flex flex-col items-center text-center pb-6 border-b border-white/10">
         <div class="w-20 h-20 rounded-2xl bg-white p-2 shadow-lg flex items-center justify-center mb-3.5">
-          <!-- Gantikan tag div di bawah dengan <img src="URL_LOGO_KVP" ...> jika ada logo rasmi -->
           <div class="w-full h-full rounded-xl border-2 border-[#091e2c] flex flex-col items-center justify-center bg-gradient-to-b from-amber-50 to-white">
             <i data-lucide="shield-check" class="w-8 h-8 text-[#091e2c]"></i>
             <span class="font-corporate text-[10px] font-extrabold tracking-widest text-[#091e2c] mt-0.5">KVP</span>
@@ -144,7 +141,7 @@
       <div class="flex items-center gap-2.5 bg-white/5 p-3 rounded-xl border border-white/10">
         <span id="sheetStatusDot" class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
         <div>
-          <p id="sheetStatusLabel" class="font-semibold text-white">Sedia Pautan Google Sheet</p>
+          <p id="sheetStatusLabel" class="font-semibold text-white">Sedia Pautan Apps Script</p>
           <p class="text-[11px] text-slate-400">Unit Kokurikulum KVP Temerloh</p>
         </div>
       </div>
@@ -205,9 +202,9 @@
               <span>Akses sistem</span>
               <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
             </button>
-            <button onclick="switchTab('admin')" class="px-5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-white font-semibold text-sm flex items-center gap-2 backdrop-blur-xs transition">
-              <i data-lucide="file-spreadsheet" class="w-4 h-4 text-amber-300"></i>
-              <span>Pautkan Google Sheet</span>
+            <button onclick="syncAppsScriptData()" class="px-5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-white font-semibold text-sm flex items-center gap-2 backdrop-blur-xs transition">
+              <i data-lucide="refresh-cw" class="w-4 h-4 text-amber-300"></i>
+              <span>Segerak Google Sheet</span>
             </button>
           </div>
         </div>
@@ -320,83 +317,83 @@
         </div>
       </div>
 
-      <!-- Ringkasan Statistik Pantas (Sedia untuk Data Google Sheet) -->
+      <!-- Ringkasan Statistik Pantas -->
       <div class="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-xs">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
           <div>
             <h2 class="font-corporate text-lg font-extrabold text-slate-900">Statistik kokurikulum</h2>
             <p class="text-xs text-slate-500">Ringkasan agregat semasa Kolej Vokasional Puteri, Temerloh.</p>
           </div>
-          <button onclick="syncGoogleSheetsData()" class="px-3.5 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-700 flex items-center gap-1.5 transition self-start sm:self-auto">
+          <button onclick="syncAppsScriptData()" class="px-3.5 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-700 flex items-center gap-1.5 transition self-start sm:self-auto">
             <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-            <span>Segerak Google Sheet</span>
+            <span>Segar semula</span>
           </button>
         </div>
 
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
           <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
-            <p class="text-xs font-medium text-slate-500">Jumlah Pelajar Berdaftar</p>
-            <p id="statTotalStudents" class="font-corporate text-2xl font-extrabold text-[#091e2c] mt-1">0</p>
-            <span class="text-[11px] font-medium text-slate-400">Menunggu data Google Sheet</span>
+            <p class="text-xs font-medium text-slate-500">Jumlah Rekod Utama</p>
+            <p id="statTotalRecords" class="font-corporate text-2xl font-extrabold text-[#091e2c] mt-1">0</p>
+            <span id="statSheetNameBadge" class="text-[11px] font-medium text-slate-400">Menunggu sambungan</span>
           </div>
           <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
-            <p class="text-xs font-medium text-slate-500">Purata Kehadiran</p>
-            <p id="statAvgAttendance" class="font-corporate text-2xl font-extrabold text-indigo-700 mt-1">0%</p>
-            <span class="text-[11px] font-medium text-slate-400">Menunggu data Google Sheet</span>
+            <p class="text-xs font-medium text-slate-500">Jumlah Helaian (Tab)</p>
+            <p id="statTotalSheets" class="font-corporate text-2xl font-extrabold text-indigo-700 mt-1">0</p>
+            <span class="text-[11px] font-medium text-slate-400">Dalam Google Sheet</span>
           </div>
           <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
-            <p class="text-xs font-medium text-slate-500">Unit Kokurikulum Aktif</p>
-            <p id="statTotalUnits" class="font-corporate text-2xl font-extrabold text-sky-700 mt-1">0</p>
-            <span class="text-[11px] font-medium text-slate-400">Menunggu data Google Sheet</span>
+            <p class="text-xs font-medium text-slate-500">Rekod Dihantar Portal</p>
+            <p id="statSubmittedCount" class="font-corporate text-2xl font-extrabold text-sky-700 mt-1">0</p>
+            <span class="text-[11px] font-medium text-slate-400">Sesi semasa</span>
           </div>
           <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
-            <p class="text-xs font-medium text-slate-500">Pengisian SEGAK</p>
-            <p id="statSegakRate" class="font-corporate text-2xl font-extrabold text-amber-700 mt-1">0%</p>
-            <span class="text-[11px] font-medium text-slate-400">Menunggu data Google Sheet</span>
+            <p class="text-xs font-medium text-slate-500">Status Pangkalan Data</p>
+            <p id="statDbStatus" class="font-corporate text-lg font-extrabold text-amber-700 mt-1.5">Belum Aktif</p>
+            <span class="text-[11px] font-medium text-slate-400">Google Apps Script</span>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ========================================== -->
-    <!-- TAB 2: SISTEM KOKO                         -->
+    <!-- TAB 2: SISTEM KOKO (PAPARAN DINAMIK SHEET) -->
     <!-- ========================================== -->
     <section id="tab-sistem" class="tab-content hidden space-y-6">
       <div class="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-xs">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-100">
           <div>
-            <h2 class="font-corporate text-xl font-extrabold text-slate-900">Direktori Unit & Sistem Kokurikulum</h2>
-            <p class="text-sm text-slate-500">Paparan senarai unit beruniform, kelab persatuan, dan sukan permainan KV Puteri, Temerloh daripada Google Sheet.</p>
+            <h2 class="font-corporate text-xl font-extrabold text-slate-900">Pangkalan Data Kokurikulum KV Puteri</h2>
+            <p class="text-sm text-slate-500">Memaparkan data terus daripada helaian Google Sheet anda secara dinamik.</p>
           </div>
-          <div class="flex flex-wrap gap-2">
-            <select id="categoryFilter" onchange="filterUnitsTable()" class="px-3.5 py-2 rounded-xl border border-slate-200 text-sm bg-slate-50 font-medium focus:outline-none focus:ring-2 focus:ring-[#12344d]">
-              <option value="ALL">Semua Kategori</option>
-              <option value="Badan Beruniform">Badan Beruniform</option>
-              <option value="Kelab & Persatuan">Kelab & Persatuan</option>
-              <option value="Sukan & Permainan">Sukan & Permainan</option>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="sheetSelector" onchange="renderSelectedSheetTable()" class="px-3.5 py-2 rounded-xl border border-slate-200 text-sm bg-slate-50 font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#12344d]">
+              <option value="">Pilih Helaian (Tab)...</option>
             </select>
-            <button onclick="switchTab('admin')" class="px-3.5 py-2 rounded-xl bg-[#091e2c] hover:bg-[#12344d] text-white text-xs font-bold flex items-center gap-1.5 transition">
-              <i data-lucide="upload-cloud" class="w-4 h-4 text-amber-300"></i>
-              <span>Muat Naik / Paut CSV</span>
-            </button>
+            <input type="text" id="tableSearchInput" onkeyup="renderSelectedSheetTable()" placeholder="Tapis rekod..." class="px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#12344d]" />
           </div>
         </div>
 
         <div class="overflow-x-auto mt-4">
-          <table class="w-full text-left border-collapse">
-            <thead>
+          <table class="w-full text-left border-collapse" id="dynamicSheetTable">
+            <thead id="dynamicTableHead">
               <tr class="border-b border-slate-200 text-xs font-bold uppercase text-slate-500 bg-slate-50">
-                <th class="py-3.5 px-4">Kod</th>
-                <th class="py-3.5 px-4">Nama Unit</th>
-                <th class="py-3.5 px-4">Kategori</th>
-                <th class="py-3.5 px-4">Ketua Guru Penasihat</th>
-                <th class="py-3.5 px-4 text-center">Enrolmen</th>
-                <th class="py-3.5 px-4 text-center">Status Laporan</th>
-                <th class="py-3.5 px-4 text-right">Tindakan</th>
+                <th class="py-3.5 px-4">Paparan Data Google Sheet</th>
               </tr>
             </thead>
-            <tbody id="unitsTableBody" class="divide-y divide-slate-100 text-sm">
-              <!-- Dipaparkan kosong sehingga Google Sheet dipautkan -->
+            <tbody id="dynamicTableBody" class="divide-y divide-slate-100 text-sm">
+              <tr>
+                <td class="py-12 px-4 text-center">
+                  <div class="flex flex-col items-center justify-center max-w-md mx-auto">
+                    <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mb-3">
+                      <i data-lucide="database" class="w-6 h-6"></i>
+                    </div>
+                    <p class="font-corporate font-bold text-slate-800 text-base">Tiada Data Dimuatkan</p>
+                    <p class="text-xs text-slate-500 mt-1">
+                      Sila masukkan pautan Web App Google Apps Script di tab <strong>Akses Admin</strong> untuk menarik data daripada Google Sheet anda.
+                    </p>
+                  </div>
+                </td>
+              </tr>
             </tbody>
           </table>
         </div>
@@ -410,83 +407,19 @@
       <div class="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-xs">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
           <div>
-            <h2 class="font-corporate text-xl font-extrabold text-slate-900">Analisis Statistik Kokurikulum & SEGAK</h2>
-            <p class="text-sm text-slate-500">Data akan dijana secara automatik selepas pautan Google Sheet KV Puteri dimuat naik.</p>
+            <h2 class="font-corporate text-xl font-extrabold text-slate-900">Analisis Statistik Kokurikulum KV Puteri</h2>
+            <p class="text-sm text-slate-500">Ringkasan bilangan rekod bagi setiap helaian dalam Google Sheet anda.</p>
           </div>
-          <button onclick="syncGoogleSheetsData()" class="px-4 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-bold text-slate-700 flex items-center gap-1.5 self-start">
+          <button onclick="syncAppsScriptData()" class="px-4 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-bold text-slate-700 flex items-center gap-1.5 self-start">
             <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-            <span>Kemas Kini Carta</span>
+            <span>Kemas Kini Statistik</span>
           </button>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <!-- Carta Bar Kehadiran -->
-          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
-            <h3 class="font-corporate font-bold text-slate-800 mb-4 flex items-center gap-2">
-              <i data-lucide="pie-chart" class="w-4 h-4 text-indigo-600"></i>
-              <span>Peratus Kehadiran Mengikut Kategori</span>
-            </h3>
-            <div class="space-y-4">
-              <div>
-                <div class="flex justify-between text-xs font-bold mb-1">
-                  <span>Badan Beruniform</span>
-                  <span id="barUniformText" class="text-indigo-700">0%</span>
-                </div>
-                <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden">
-                  <div id="barUniformFill" class="h-full bg-indigo-600 rounded-full transition-all duration-500" style="width: 0%"></div>
-                </div>
-              </div>
-
-              <div>
-                <div class="flex justify-between text-xs font-bold mb-1">
-                  <span>Kelab & Persatuan</span>
-                  <span id="barKelabText" class="text-sky-700">0%</span>
-                </div>
-                <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden">
-                  <div id="barKelabFill" class="h-full bg-sky-600 rounded-full transition-all duration-500" style="width: 0%"></div>
-                </div>
-              </div>
-
-              <div>
-                <div class="flex justify-between text-xs font-bold mb-1">
-                  <span>Sukan & Permainan</span>
-                  <span id="barSukanText" class="text-teal-700">0%</span>
-                </div>
-                <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden">
-                  <div id="barSukanFill" class="h-full bg-teal-600 rounded-full transition-all duration-500" style="width: 0%"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Taburan Pencapaian SEGAK -->
-          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
-            <h3 class="font-corporate font-bold text-slate-800 mb-4 flex items-center gap-2">
-              <i data-lucide="award" class="w-4 h-4 text-amber-600"></i>
-              <span>Taburan Gred Kecergasan SEGAK</span>
-            </h3>
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
-              <div class="bg-white p-3.5 rounded-xl border border-slate-200">
-                <span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">Gred A</span>
-                <p id="segakA" class="font-corporate text-2xl font-extrabold text-slate-900 mt-2">0</p>
-                <p class="text-[11px] text-slate-500">Cemerlang</p>
-              </div>
-              <div class="bg-white p-3.5 rounded-xl border border-slate-200">
-                <span class="text-xs font-bold text-sky-600 bg-sky-50 px-2 py-0.5 rounded">Gred B</span>
-                <p id="segakB" class="font-corporate text-2xl font-extrabold text-slate-900 mt-2">0</p>
-                <p class="text-[11px] text-slate-500">Baik</p>
-              </div>
-              <div class="bg-white p-3.5 rounded-xl border border-slate-200">
-                <span class="text-xs font-bold text-amber-600 bg-amber-50 px-2 py-0.5 rounded">Gred C</span>
-                <p id="segakC" class="font-corporate text-2xl font-extrabold text-slate-900 mt-2">0</p>
-                <p class="text-[11px] text-slate-500">Sederhana</p>
-              </div>
-              <div class="bg-white p-3.5 rounded-xl border border-slate-200">
-                <span class="text-xs font-bold text-rose-600 bg-rose-50 px-2 py-0.5 rounded">Gred D/E</span>
-                <p id="segakDE" class="font-corporate text-2xl font-extrabold text-slate-900 mt-2">0</p>
-                <p class="text-[11px] text-slate-500">Intervensi</p>
-              </div>
-            </div>
+        <div id="dynamicStatsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="p-6 rounded-2xl bg-slate-50 border border-dashed border-slate-200 text-center col-span-full">
+            <p class="font-corporate font-bold text-slate-700">Menunggu Sambungan Google Apps Script</p>
+            <p class="text-xs text-slate-500 mt-1">Pecahan statistik mengikut helaian akan dipaparkan secara automatik selepas pautan Apps Script diaktifkan.</p>
           </div>
         </div>
       </div>
@@ -500,7 +433,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
           <div>
             <h2 class="font-corporate text-xl font-extrabold text-slate-900">Takwim Kokurikulum Kolej Vokasional Puteri</h2>
-            <p class="text-sm text-slate-500">Jadual perjumpaan mingguan, kejohanan dan pentaksiran SEGAK rasmi kolej.</p>
+            <p class="text-sm text-slate-500">Jadual aktiviti yang ditarik daripada helaian bernama <strong>Takwim</strong> dalam Google Sheet anda.</p>
           </div>
           <span class="px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs font-bold self-start">
             Sesi Akademik 2026 / 2027
@@ -509,24 +442,20 @@
 
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse">
-            <thead>
+            <thead id="takwimTableHead">
               <tr class="border-b border-slate-200 text-xs font-bold uppercase text-slate-500 bg-slate-50">
-                <th class="py-3.5 px-4">Tarikh</th>
-                <th class="py-3.5 px-4">Aktiviti / Program</th>
-                <th class="py-3.5 px-4">Kategori</th>
-                <th class="py-3.5 px-4">Lokasi</th>
-                <th class="py-3.5 px-4">Status</th>
+                <th class="py-3.5 px-4">Jadual Takwim</th>
               </tr>
             </thead>
             <tbody id="takwimTableBody" class="divide-y divide-slate-100 text-sm">
               <tr>
-                <td colspan="5" class="py-12 px-4 text-center">
+                <td class="py-12 px-4 text-center">
                   <div class="flex flex-col items-center justify-center max-w-md mx-auto">
                     <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mb-3">
                       <i data-lucide="calendar-plus" class="w-6 h-6"></i>
                     </div>
-                    <p class="font-corporate font-bold text-slate-800 text-base">Tiada Rekod Takwim Dimuat Naik</p>
-                    <p class="text-xs text-slate-500 mt-1">Sila pautkan fail Google Sheet Takwim Kokurikulum KV Puteri di tab Akses Admin untuk memaparkan jadual rasmi.</p>
+                    <p class="font-corporate font-bold text-slate-800 text-base">Tiada Rekod Takwim</p>
+                    <p class="text-xs text-slate-500 mt-1">Cipta tab bernama <strong>Takwim</strong> dalam Google Sheet anda dan sambungkan Apps Script untuk memaparkan jadual di sini.</p>
                   </div>
                 </td>
               </tr>
@@ -544,28 +473,30 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
           <div>
             <h2 class="font-corporate text-xl font-extrabold text-slate-900">Makluman & Berita Terkini</h2>
-            <p class="text-sm text-slate-500">Hebahan rasmi daripada Unit Kokurikulum Kolej Vokasional Puteri, Temerloh.</p>
+            <p class="text-sm text-slate-500">Hebahan rasmi daripada helaian bernama <strong>Makluman</strong> dalam Google Sheet anda.</p>
           </div>
-          <button onclick="switchTab('admin')" class="px-3.5 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-bold text-slate-700 flex items-center gap-1.5 self-start">
-            <i data-lucide="plus-circle" class="w-4 h-4"></i>
-            <span>Urus Hebahan</span>
+          <button onclick="openModuleModal('Makluman')" class="px-3.5 py-2 rounded-xl bg-[#091e2c] hover:bg-[#12344d] text-white text-xs font-bold flex items-center gap-1.5 self-start">
+            <i data-lucide="plus-circle" class="w-4 h-4 text-amber-300"></i>
+            <span>Tambah Hebahan</span>
           </button>
         </div>
 
-        <div id="maklumanContainer" class="py-12 px-4 text-center rounded-2xl border border-dashed border-slate-200 bg-slate-50/60">
-          <div class="flex flex-col items-center justify-center max-w-md mx-auto">
-            <div class="w-12 h-12 rounded-2xl bg-white border border-slate-200 text-slate-400 flex items-center justify-center mb-3 shadow-2xs">
-              <i data-lucide="megaphone" class="w-6 h-6"></i>
+        <div id="maklumanContainer" class="space-y-4">
+          <div class="py-12 px-4 text-center rounded-2xl border border-dashed border-slate-200 bg-slate-50/60">
+            <div class="flex flex-col items-center justify-center max-w-md mx-auto">
+              <div class="w-12 h-12 rounded-2xl bg-white border border-slate-200 text-slate-400 flex items-center justify-center mb-3 shadow-2xs">
+                <i data-lucide="megaphone" class="w-6 h-6"></i>
+              </div>
+              <p class="font-corporate font-bold text-slate-800 text-base">Belum Ada Hebahan Baharu</p>
+              <p class="text-xs text-slate-500 mt-1">Hebahan daripada tab <strong>Makluman</strong> di Google Sheet akan dipaparkan di sini.</p>
             </div>
-            <p class="font-corporate font-bold text-slate-800 text-base">Belum Ada Hebahan Baharu</p>
-            <p class="text-xs text-slate-500 mt-1">Makluman dan berita rasmi KV Puteri akan dipaparkan di sini setelah dikemas kini melalui Google Sheet.</p>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ========================================== -->
-    <!-- TAB 6: AKSES ADMIN & PAUTAN GOOGLE SHEET   -->
+    <!-- TAB 6: AKSES ADMIN & PAUTAN APPS SCRIPT    -->
     <!-- ========================================== -->
     <section id="tab-admin" class="tab-content hidden space-y-6">
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -575,12 +506,12 @@
             <i data-lucide="lock" class="w-6 h-6"></i>
           </div>
           <h2 class="font-corporate text-lg font-extrabold text-slate-900">Akses Penyelaras & Admin</h2>
-          <p class="text-xs text-slate-500 mt-1 mb-5">Log masuk penyelaras Unit Kokurikulum Kolej Vokasional Puteri, Temerloh.</p>
+          <p class="text-xs text-slate-500 mt-1 mb-5">Penyelaras Unit Kokurikulum Kolej Vokasional Puteri, Temerloh.</p>
 
           <form onsubmit="handleAdminLogin(event)" class="space-y-4">
             <div>
               <label class="block text-xs font-bold text-slate-700 mb-1">ID Pengguna / E-mel Rasmi</label>
-              <input type="text" id="adminId" placeholder="contoh: koko@kvputeri.edu.my" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#091e2c]" />
+              <input type="text" id="adminId" placeholder="koko@kvputeri.edu.my" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#091e2c]" />
             </div>
             <div>
               <label class="block text-xs font-bold text-slate-700 mb-1">Kata Laluan</label>
@@ -592,48 +523,36 @@
           </form>
         </div>
 
-        <!-- Konfigurasi Pautan Google Sheets -->
+        <!-- Konfigurasi Google Apps Script -->
         <div class="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-xs lg:col-span-2 space-y-5">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
             <div>
-              <h3 class="font-corporate text-lg font-extrabold text-slate-900">Integrasi Google Sheets (CSV / Web App)</h3>
-              <p class="text-xs text-slate-500">Masukkan pautan <em>Publish to Web (CSV)</em> daripada Google Sheet KV Puteri untuk memuatkan data secara langsung.</p>
+              <h3 class="font-corporate text-lg font-extrabold text-slate-900">Sambungan Google Apps Script</h3>
+              <p class="text-xs text-slate-500">ID Google Sheet: <code class="bg-slate-100 px-1.5 py-0.5 rounded text-slate-800">16xNyssMaUkGWN3hgD4AJOTAEQGGBMWKBIOhRI98kEuY</code></p>
             </div>
             <span id="adminStatusBadge" class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold self-start">
               Belum Dipautkan
             </span>
           </div>
 
-          <div class="space-y-3.5">
+          <div class="space-y-3">
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">1. Pautan Google Sheet Direktori Unit & Enrolmen (CSV)</label>
-              <input type="url" id="sheetUrlUnits" placeholder="https://docs.google.com/spreadsheets/d/e/.../pub?output=csv" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-[#091e2c]" />
-            </div>
-
-            <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">2. Pautan Google Form / Sheet Kehadiran & Laporan Mingguan</label>
-              <input type="url" id="sheetUrlAttendance" placeholder="https://docs.google.com/spreadsheets/d/e/.../pub?output=csv" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-[#091e2c]" />
-            </div>
-
-            <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">3. Pautan Google Sheet Rekod Ujian SEGAK & BMI</label>
-              <input type="url" id="sheetUrlSegak" placeholder="https://docs.google.com/spreadsheets/d/e/.../pub?output=csv" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-[#091e2c]" />
-            </div>
-
-            <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">4. Pautan Google Sheet Takwim & Makluman</label>
-              <input type="url" id="sheetUrlTakwim" placeholder="https://docs.google.com/spreadsheets/d/e/.../pub?output=csv" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-[#091e2c]" />
+              <label class="block text-xs font-bold text-slate-700 mb-1">Pautan Web App Google Apps Script (/exec)</label>
+              <input type="url" id="appsScriptUrlInput" placeholder="https://script.google.com/macros/s/AKfycb.../exec" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-[#091e2c]" />
+              <p class="text-[11px] text-slate-400 mt-1.5">
+                Tip GitHub: Untuk sambungan kekal bagi semua pelawat, masukkan juga pautan ini pada pemboleh ubah <code class="text-slate-600">https://script.google.com/macros/s/AKfycbzeOKBpM1eFgHwjq_J9_G0rSr9BviiJrfbEAz-yU5SpIBzTTRx9-ycEZbjwlRGOgffJ/exec</code> dalam kod HTML.
+              </p>
             </div>
           </div>
 
           <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center gap-3">
-            <button onclick="saveAndSyncSheets()" class="px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold flex items-center gap-2 transition shadow-xs">
-              <i data-lucide="save" class="w-4 h-4"></i>
-              <span>Simpan Pautan & Tarik Data</span>
+            <button onclick="saveAndConnectAppsScript()" class="px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold flex items-center gap-2 transition shadow-xs">
+              <i data-lucide="plug-zap" class="w-4 h-4"></i>
+              <span>Simpan & Sambung Sekarang</span>
             </button>
-            <button onclick="resetAllData()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold flex items-center gap-2 transition">
+            <button onclick="resetAppsScriptConnection()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold flex items-center gap-2 transition">
               <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
-              <span>Set Semula Paparan</span>
+              <span>Putuskan Pautan</span>
             </button>
           </div>
         </div>
@@ -642,9 +561,9 @@
 
   </main>
 
-  <!-- Modal Interaktif untuk 4 Kad Modul Utama -->
+  <!-- Modal Interaktif untuk Borang Hantar Data ke Google Sheet -->
   <div id="moduleModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-2xl border border-slate-200">
+    <div class="bg-white rounded-2xl max-w-xl w-full p-6 shadow-2xl border border-slate-200">
       <div class="flex items-center justify-between pb-4 border-b border-slate-100">
         <div>
           <span id="modalBadge" class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded bg-indigo-50 text-indigo-700">MODUL</span>
@@ -655,15 +574,7 @@
         </button>
       </div>
       <div id="modalBody" class="py-5 text-sm text-slate-600 max-h-[65vh] overflow-y-auto">
-        <!-- Kandungan dinamik mengikut modul -->
-      </div>
-      <div class="pt-4 border-t border-slate-100 flex justify-end gap-2">
-        <button onclick="closeModuleModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 hover:bg-slate-50">
-          Tutup
-        </button>
-        <button onclick="closeModuleModal(); switchTab('admin');" class="px-4 py-2 rounded-xl bg-[#091e2c] text-white text-xs font-bold hover:bg-[#153b57]">
-          Tetapkan Pautan Google Sheet
-        </button>
+        <!-- Borang dinamik -->
       </div>
     </div>
   </div>
@@ -676,73 +587,400 @@
 
   <script>
     // =========================================================================
-    // KONFIGURASI GOOGLE SHEETS (KOLEJ VOKASIONAL PUTERI, TEMERLOH)
-    // Anda boleh menampal pautan CSV Google Sheet secara kekal di sini atau
-    // melalui menu "Akses Admin" di dalam portal.
+    // TAMPAL PAUTAN WEB APP GOOGLE APPS SCRIPT (/exec) ANDA DI SINI:
     // =========================================================================
-    const CONFIG_GOOGLE_SHEETS = {
-      unitsCsvUrl: localStorage.getItem('kvp_units_csv') || '',
-      attendanceCsvUrl: localStorage.getItem('kvp_attendance_csv') || '',
-      segakCsvUrl: localStorage.getItem('kvp_segak_csv') || '',
-      takwimCsvUrl: localStorage.getItem('kvp_takwim_csv') || ''
-    };
+    const DEFAULT_APPS_SCRIPT_URL = "";
 
-    // Tatasusunan kosong (tiada data kolej lain)
-    let unitsData = [];
+    let APPS_SCRIPT_URL = localStorage.getItem('kvp_apps_script_url') || DEFAULT_APPS_SCRIPT_URL;
+    let allSheetsCache = {};
+    let primarySheetName = "";
+    let submittedCounter = 0;
 
-    // Papar jadual unit (keadaan kosong atau data CSV Google Sheet)
-    function renderUnitsTable(filter = 'ALL') {
-      const tbody = document.getElementById('unitsTableBody');
-      tbody.innerHTML = '';
-
-      const filtered = filter === 'ALL' ? unitsData : unitsData.filter(u => u.kategori === filter);
-
-      if (filtered.length === 0) {
-        tbody.innerHTML = `
-          <tr>
-            <td colspan="7" class="py-12 px-4 text-center">
-              <div class="flex flex-col items-center justify-center max-w-md mx-auto">
-                <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mb-3">
-                  <i data-lucide="file-spreadsheet" class="w-6 h-6"></i>
-                </div>
-                <p class="font-corporate font-bold text-slate-800 text-base">Tiada Data Unit Dipaparkan</p>
-                <p class="text-xs text-slate-500 mt-1">
-                  Sila pautkan Google Sheet senarai unit kokurikulum Kolej Vokasional Puteri, Temerloh di tab <strong>Akses Admin</strong> untuk memuatkan rekod secara automatik.
-                </p>
-              </div>
-            </td>
-          </tr>
-        `;
-        lucide.createIcons();
+    // Tarik data daripada Google Apps Script (GET)
+    async function syncAppsScriptData() {
+      if (!APPS_SCRIPT_URL) {
+        showToast('Sila masukkan pautan Web App Google Apps Script di tab Akses Admin.');
         return;
       }
 
-      filtered.forEach(unit => {
-        const tr = document.createElement('tr');
-        tr.className = 'hover:bg-slate-50 transition';
-        tr.innerHTML = `
-          <td class="py-3.5 px-4 font-bold text-slate-700">${unit.kod || '-'}</td>
-          <td class="py-3.5 px-4 font-bold text-[#091e2c]">${unit.nama || '-'}</td>
-          <td class="py-3.5 px-4 text-slate-600">${unit.kategori || '-'}</td>
-          <td class="py-3.5 px-4 text-slate-600">${unit.penasihat || '-'}</td>
-          <td class="py-3.5 px-4 text-center font-bold">${unit.ahli || '0'}</td>
-          <td class="py-3.5 px-4 text-center">
-            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">${unit.status || 'Aktif'}</span>
-          </td>
-          <td class="py-3.5 px-4 text-right">
-            <button onclick="showToast('Membuka rekod ${unit.nama}')" class="text-xs font-bold text-indigo-600 hover:underline">Buka Rekod</button>
-          </td>
+      try {
+        showToast('Menghubungi Google Sheet KV Puteri...');
+        const response = await fetch(APPS_SCRIPT_URL);
+        const data = await response.json();
+
+        if (data.status === 'success') {
+          allSheetsCache = data.allSheets || {};
+          primarySheetName = data.primarySheetName || Object.keys(allSheetsCache)[0] || "";
+
+          // Isi dropdown pemilih helaian
+          const selector = document.getElementById('sheetSelector');
+          selector.innerHTML = '';
+          Object.keys(allSheetsCache).forEach(name => {
+            const opt = document.createElement('option');
+            opt.value = name;
+            opt.textContent = name + ` (${allSheetsCache[name].length} rekod)`;
+            if (name === primarySheetName) opt.selected = true;
+            selector.appendChild(opt);
+          });
+
+          // Papar jadual utama
+          renderSelectedSheetTable();
+
+          // Kemas kini statistik ringkas
+          const primaryRows = allSheetsCache[primarySheetName] || [];
+          document.getElementById('statTotalRecords').textContent = primaryRows.length;
+          document.getElementById('statSheetNameBadge').textContent = primarySheetName || 'Helaian Utama';
+          document.getElementById('statTotalSheets').textContent = Object.keys(allSheetsCache).length;
+          document.getElementById('statDbStatus').textContent = 'Terhubung';
+          document.getElementById('statDbStatus').className = 'font-corporate text-lg font-extrabold text-emerald-700 mt-1.5';
+
+          // Kemas kini kad statistik penuh
+          renderAllSheetsStats();
+
+          // Kemas kini tab Takwim & Makluman jika helaian wujud
+          renderTakwimIfAvailable();
+          renderMaklumanIfAvailable();
+
+          // Kemas kini penunjuk status
+          document.getElementById('sheetStatusDot').className = 'w-2.5 h-2.5 rounded-full bg-emerald-400';
+          document.getElementById('sheetStatusLabel').textContent = 'Apps Script Aktif';
+          document.getElementById('adminStatusBadge').textContent = 'Terhubung (Aktif)';
+          document.getElementById('adminStatusBadge').className = 'px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold';
+
+          showToast('Data Google Sheet KV Puteri berjaya disegerakkan!');
+        } else {
+          showToast('Ralat Apps Script: ' + (data.message || 'Tidak diketahui'));
+        }
+      } catch (error) {
+        showToast('Gagal menyambung. Pastikan Apps Script di-deploy dengan akses "Anyone".');
+      }
+    }
+
+    // Papar jadual dinamik berdasarkan helaian (tab) yang dipilih
+    function renderSelectedSheetTable() {
+      const sheetName = document.getElementById('sheetSelector').value;
+      const query = document.getElementById('tableSearchInput').value.toLowerCase();
+      const thead = document.getElementById('dynamicTableHead');
+      const tbody = document.getElementById('dynamicTableBody');
+
+      const rows = allSheetsCache[sheetName] || [];
+      if (rows.length === 0) {
+        thead.innerHTML = `<tr class="border-b border-slate-200 text-xs font-bold uppercase text-slate-500 bg-slate-50"><th class="py-3.5 px-4">Helaian: ${sheetName || '-'}</th></tr>`;
+        tbody.innerHTML = `<tr><td class="py-10 px-4 text-center text-xs text-slate-500">Tiada rekod ditemui dalam helaian ini.</td></tr>`;
+        return;
+      }
+
+      const headers = Object.keys(rows[0]);
+      thead.innerHTML = `<tr class="border-b border-slate-200 text-xs font-bold uppercase text-slate-500 bg-slate-50">` +
+        headers.map(h => `<th class="py-3.5 px-4 whitespace-nowrap">${h}</th>`).join('') +
+        `</tr>`;
+
+      const filteredRows = rows.filter(r =>
+        Object.values(r).some(val => String(val).toLowerCase().includes(query))
+      );
+
+      if (filteredRows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="${headers.length}" class="py-8 px-4 text-center text-xs text-slate-500">Tiada padanan carian ditemui.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filteredRows.map(row => {
+        return `<tr class="hover:bg-slate-50 transition">` +
+          headers.map(h => `<td class="py-3 px-4 text-slate-700">${row[h] || '-'}</td>`).join('') +
+          `</tr>`;
+      }).join('');
+    }
+
+    // Jana statistik untuk setiap helaian dalam Google Sheet
+    function renderAllSheetsStats() {
+      const container = document.getElementById('dynamicStatsGrid');
+      const names = Object.keys(allSheetsCache);
+      if (names.length === 0) return;
+
+      container.innerHTML = names.map(name => {
+        const count = allSheetsCache[name].length;
+        return `
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-center justify-between">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Helaian Google Sheet</span>
+              <h3 class="font-corporate font-bold text-base text-slate-900 mt-0.5">${name}</h3>
+              <p class="text-xs text-slate-500 mt-1">Jumlah baris data direkodkan</p>
+            </div>
+            <div class="text-right">
+              <span class="font-corporate text-3xl font-extrabold text-[#091e2c]">${count}</span>
+            </div>
+          </div>
         `;
-        tbody.appendChild(tr);
+      }).join('');
+    }
+
+    // Papar helaian Takwim jika ada
+    function renderTakwimIfAvailable() {
+      const takwimKey = Object.keys(allSheetsCache).find(k => k.toLowerCase().includes('takwim'));
+      if (!takwimKey || allSheetsCache[takwimKey].length === 0) return;
+
+      const rows = allSheetsCache[takwimKey];
+      const headers = Object.keys(rows[0]);
+      document.getElementById('takwimTableHead').innerHTML =
+        `<tr class="border-b border-slate-200 text-xs font-bold uppercase text-slate-500 bg-slate-50">` +
+        headers.map(h => `<th class="py-3.5 px-4">${h}</th>`).join('') + `</tr>`;
+
+      document.getElementById('takwimTableBody').innerHTML = rows.map(r =>
+        `<tr class="hover:bg-slate-50">` +
+        headers.map(h => `<td class="py-3.5 px-4 text-slate-700">${r[h] || '-'}</td>`).join('') +
+        `</tr>`
+      ).join('');
+    }
+
+    // Papar helaian Makluman jika ada
+    function renderMaklumanIfAvailable() {
+      const maklumanKey = Object.keys(allSheetsCache).find(k => k.toLowerCase().includes('makluman'));
+      if (!maklumanKey || allSheetsCache[maklumanKey].length === 0) return;
+
+      const rows = allSheetsCache[maklumanKey];
+      const headers = Object.keys(rows[0]);
+      const container = document.getElementById('maklumanContainer');
+
+      container.innerHTML = rows.map(r => `
+        <article class="p-5 rounded-2xl border border-slate-200 bg-slate-50/70">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <span class="px-2.5 py-0.5 rounded-md bg-[#091e2c] text-amber-300 text-[11px] font-bold uppercase">Hebahan Rasmi</span>
+            <span class="text-xs text-slate-500">${r[headers[0]] || ''}</span>
+          </div>
+          <h3 class="font-corporate font-bold text-base text-slate-900">${r[headers[1]] || 'Makluman Unit Kokurikulum'}</h3>
+          <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">${r[headers[2]] || ''}</p>
+        </article>
+      `).join('');
+    }
+
+    // Hantar Rekod Baharu ke Google Sheet melalui Apps Script (POST)
+    async function submitRecordToSheet(e, sheetName, headers, fieldIds) {
+      e.preventDefault();
+      if (!APPS_SCRIPT_URL) {
+        showToast('Sila sambungkan pautan Apps Script di tab Akses Admin dahulu.');
+        return;
+      }
+
+      const timestamp = new Date().toLocaleString('ms-MY');
+      const rowData = [timestamp, ...fieldIds.map(id => document.getElementById(id).value)];
+
+      try {
+        showToast('Menghantar rekod ke Google Sheet...');
+        await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            sheetName: sheetName,
+            headers: ['Masa Rekod', ...headers],
+            rowData: rowData
+          })
+        });
+
+        submittedCounter++;
+        document.getElementById('statSubmittedCount').textContent = submittedCounter;
+        closeModuleModal();
+        showToast('Rekod berjaya dihantar ke Google Sheet (' + sheetName + ')!');
+        setTimeout(() => syncAppsScriptData(), 1500);
+      } catch (err) {
+        showToast('Ralat semasa menghantar data ke Google Sheet.');
+      }
+    }
+
+    // Buka Modal Interaktif bagi setiap modul
+    function openModuleModal(moduleName) {
+      const modal = document.getElementById('moduleModal');
+      const badge = document.getElementById('modalBadge');
+      const title = document.getElementById('modalTitle');
+      const body = document.getElementById('modalBody');
+
+      if (moduleName === 'Kehadiran') {
+        badge.textContent = '01 / HADIR';
+        title.textContent = 'Rekod Kehadiran Mingguan KV Puteri';
+        body.innerHTML = `
+          <form onsubmit="submitRecordToSheet(event, 'Rekod_Kehadiran', ['Unit Kokurikulum', 'Perjumpaan Ke', 'Jumlah Hadir', 'Guru Penasihat'], ['fUnit', 'fMinggu', 'fHadir', 'fGuru'])" class="space-y-3.5">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Nama Unit Kokurikulum</label>
+              <input type="text" id="fUnit" required placeholder="Contoh: Puteri Islam / Bola Jaring" class="w-full p-2.5 rounded-xl border border-slate-200 text-sm" />
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Perjumpaan Ke-</label>
+                <input type="number" id="fMinggu" required min="1" placeholder="1" class="w-full p-2.5 rounded-xl border border-slate-200 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Bilangan Pelajar Hadir</label>
+                <input type="number" id="fHadir" required min="0" placeholder="0" class="w-full p-2.5 rounded-xl border border-slate-200 text-sm" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Nama Guru Penasihat Bertugas</label>
+              <input type="text" id="fGuru" required placeholder="Nama penuh guru" class="w-full p-2.5 rounded-xl border border-slate-200 text-sm" />
+            </div>
+            <div class="pt-3 flex justify-end gap-2">
+              <button type="button" onclick="closeModuleModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-bold">Batal</button>
+              <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-700">Hantar ke Google Sheet</button>
+            </div>
+          </form>
+        `;
+      } else if (moduleName === 'Laporan') {
+        badge.textContent = '02 / LAPORAN';
+        title.textContent = 'Laporan Perjumpaan Mingguan (OPR)';
+        body.innerHTML = `
+          <form onsubmit="submitRecordToSheet(event, 'Rekod_Laporan', ['Unit', 'Tajuk Aktiviti', 'Ringkasan Laporan', 'Pelapor'], ['lUnit', 'lTajuk', 'lRingkasan', 'lPelapor'])" class="space-y-3.5">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Nama Unit</label>
+              <input type="text" id="lUnit" required class="w-full p-2.5 rounded-xl border border-slate-200 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Tajuk Aktiviti</label>
+              <input type="text" id="lTajuk" required class="w-full p-2.5 rounded-xl border border-slate-200 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Ringkasan Pelaksanaan</label>
+              <textarea id="lRingkasan" rows="3" required class="w-full p-2.5 rounded-xl border border-slate-200 text-sm"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Nama Guru Pelapor</label>
+              <input type="text" id="lPelapor" required class="w-full p-2.5 rounded-xl border border-slate-200 text-sm" />
+            </div>
+            <div class="pt-3 flex justify-end gap-2">
+              <button type="button" onclick="closeModuleModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-bold">Batal</button>
+              <button type="submit" class="px-4 py-2 rounded-xl bg-[#1d5b96] text-white text-xs font-bold">Simpan Laporan ke Sheet</button>
+            </div>
+          </form>
+        `;
+      } else if (moduleName === 'Carian Unit') {
+        badge.textContent = '03 / UNIT';
+        title.textContent = 'Carian Rekod Dalam Google Sheet';
+        body.innerHTML = `
+          <div class="space-y-3">
+            <p class="text-xs text-slate-500">Masukkan nama pelajar, nombor kad pengenalan atau nama unit untuk menyemak rekod daripada Google Sheet KV Puteri.</p>
+            <input type="text" id="quickSearchBox" onkeyup="runQuickSearch()" placeholder="Taip kata kunci carian..." class="w-full p-2.5 rounded-xl border border-slate-200 text-sm" />
+            <div id="quickSearchResults" class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-500 max-h-60 overflow-y-auto">
+              Hasil carian akan dipaparkan di sini.
+            </div>
+          </div>
+        `;
+      } else if (moduleName === 'SEGAK') {
+        badge.textContent = '04 / SEGAK';
+        title.textContent = 'Rekod Ujian SEGAK & BMI';
+        body.innerHTML = `
+          <form onsubmit="submitRecordToSheet(event, 'Rekod_SEGAK', ['Nama Pelajar', 'Program / Kelas', 'Skor BMI', 'Gred SEGAK'], ['sNama', 'sKelas', 'sBmi', 'sGred'])" class="space-y-3.5">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Nama Penuh Pelajar</label>
+              <input type="text" id="sNama" required class="w-full p-2.5 rounded-xl border border-slate-200 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Program / Kohort</label>
+              <input type="text" id="sKelas" required placeholder="Contoh: 1 SVM Seni Kulinari" class="w-full p-2.5 rounded-xl border border-slate-200 text-sm" />
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Indeks Jisim Badan (BMI)</label>
+                <input type="text" id="sBmi" required placeholder="Contoh: 20.5" class="w-full p-2.5 rounded-xl border border-slate-200 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Gred Keseluruhan</label>
+                <select id="sGred" class="w-full p-2.5 rounded-xl border border-slate-200 text-sm">
+                  <option value="Gred A">Gred A (Cemerlang)</option>
+                  <option value="Gred B">Gred B (Baik)</option>
+                  <option value="Gred C">Gred C (Sederhana)</option>
+                  <option value="Gred D">Gred D</option>
+                  <option value="Gred E">Gred E</option>
+                </select>
+              </div>
+            </div>
+            <div class="pt-3 flex justify-end gap-2">
+              <button type="button" onclick="closeModuleModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-bold">Batal</button>
+              <button type="submit" class="px-4 py-2 rounded-xl bg-amber-700 text-white text-xs font-bold">Simpan Skor SEGAK</button>
+            </div>
+          </form>
+        `;
+      } else if (moduleName === 'Makluman') {
+        badge.textContent = 'HEBAHAN';
+        title.textContent = 'Tambah Makluman Baharu ke Google Sheet';
+        body.innerHTML = `
+          <form onsubmit="submitRecordToSheet(event, 'Makluman', ['Tajuk Hebahan', 'Kandungan Makluman', 'Disediakan Oleh'], ['mTajuk', 'mIsi', 'mOleh'])" class="space-y-3.5">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Tajuk Makluman</label>
+              <input type="text" id="mTajuk" required class="w-full p-2.5 rounded-xl border border-slate-200 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Kandungan Hebahan</label>
+              <textarea id="mIsi" rows="3" required class="w-full p-2.5 rounded-xl border border-slate-200 text-sm"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Disediakan Oleh</label>
+              <input type="text" id="mOleh" required value="Unit Kokurikulum KV Puteri" class="w-full p-2.5 rounded-xl border border-slate-200 text-sm" />
+            </div>
+            <div class="pt-3 flex justify-end gap-2">
+              <button type="button" onclick="closeModuleModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-bold">Batal</button>
+              <button type="submit" class="px-4 py-2 rounded-xl bg-[#091e2c] text-white text-xs font-bold">Siarkan ke Sheet</button>
+            </div>
+          </form>
+        `;
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function runQuickSearch() {
+      const q = document.getElementById('quickSearchBox').value.toLowerCase().trim();
+      const resBox = document.getElementById('quickSearchResults');
+      if (!q) {
+        resBox.innerHTML = 'Taip kata kunci untuk memulakan carian.';
+        return;
+      }
+
+      let matches = [];
+      Object.keys(allSheetsCache).forEach(sheetName => {
+        allSheetsCache[sheetName].forEach(row => {
+          if (Object.values(row).some(v => String(v).toLowerCase().includes(q))) {
+            matches.push({ sheet: sheetName, data: row });
+          }
+        });
       });
+
+      if (matches.length === 0) {
+        resBox.innerHTML = 'Tiada rekod sepadan ditemui dalam Google Sheet.';
+        return;
+      }
+
+      resBox.innerHTML = matches.slice(0, 15).map(m => {
+        const summary = Object.entries(m.data).slice(0, 4).map(([k, v]) => `<strong>${k}:</strong> ${v}`).join(' · ');
+        return `<div class="py-2 border-b border-slate-200 last:border-0"><span class="text-[10px] font-bold uppercase text-teal-700">[${m.sheet}]</span><p class="mt-0.5 text-slate-800">${summary}</p></div>`;
+      }).join('');
     }
 
-    function filterUnitsTable() {
-      const val = document.getElementById('categoryFilter').value;
-      renderUnitsTable(val);
+    function closeModuleModal() {
+      const modal = document.getElementById('moduleModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
     }
 
-    // Tukar Tab Navigasi Sidebar
+    function saveAndConnectAppsScript() {
+      const url = document.getElementById('appsScriptUrlInput').value.trim();
+      if (!url) {
+        showToast('Sila tampal pautan /exec Google Apps Script terlebih dahulu.');
+        return;
+      }
+      localStorage.setItem('kvp_apps_script_url', url);
+      APPS_SCRIPT_URL = url;
+      syncAppsScriptData();
+    }
+
+    function resetAppsScriptConnection() {
+      localStorage.removeItem('kvp_apps_script_url');
+      APPS_SCRIPT_URL = DEFAULT_APPS_SCRIPT_URL;
+      document.getElementById('appsScriptUrlInput').value = '';
+      allSheetsCache = {};
+      document.getElementById('sheetStatusDot').className = 'w-2.5 h-2.5 rounded-full bg-amber-400';
+      document.getElementById('sheetStatusLabel').textContent = 'Pautan Diputuskan';
+      showToast('Pautan Apps Script telah ditetapkan semula.');
+    }
+
     function switchTab(tabName) {
       document.querySelectorAll('.tab-content').forEach(sec => sec.classList.add('hidden'));
       const activeSection = document.getElementById('tab-' + tabName);
@@ -770,160 +1008,12 @@
       document.getElementById('sidebarOverlay').classList.toggle('hidden');
     }
 
-    // Carian Pantas Kad Modul
     function filterModules() {
       const q = document.getElementById('moduleSearchInput').value.toLowerCase();
       document.querySelectorAll('.module-card').forEach(card => {
         const text = (card.innerText + ' ' + card.dataset.keywords).toLowerCase();
         card.style.display = text.includes(q) ? 'flex' : 'none';
       });
-    }
-
-    // Modal Interaktif 4 Kad Modul Utama (Sedia Pautan Google Sheet/Form)
-    function openModuleModal(moduleName) {
-      const modal = document.getElementById('moduleModal');
-      const badge = document.getElementById('modalBadge');
-      const title = document.getElementById('modalTitle');
-      const body = document.getElementById('modalBody');
-
-      const configs = {
-        'Kehadiran': {
-          badge: '01 / HADIR',
-          title: 'Sistem Rekod Kehadiran Perjumpaan Mingguan',
-          desc: 'Modul ini bersedia menerima data kehadiran pelajar Kolej Vokasional Puteri, Temerloh daripada Google Sheet / Google Form.',
-          url: CONFIG_GOOGLE_SHEETS.attendanceCsvUrl
-        },
-        'Laporan': {
-          badge: '02 / LAPORAN',
-          title: 'Sistem Laporan Perjumpaan Mingguan (OPR)',
-          desc: 'Modul ini memaparkan status penghantaran laporan mingguan dan dokumentasi aktiviti setiap unit kokurikulum KV Puteri.',
-          url: CONFIG_GOOGLE_SHEETS.attendanceCsvUrl
-        },
-        'Carian Unit': {
-          badge: '03 / UNIT',
-          title: 'Sistem Carian Unit Kokurikulum Pelajar',
-          desc: 'Semakan keahlian unit beruniform, kelab persatuan dan sukan permainan pelajar KV Puteri berdasarkan pangkalan data Google Sheet.',
-          url: CONFIG_GOOGLE_SHEETS.unitsCsvUrl
-        },
-        'SEGAK': {
-          badge: '04 / SEGAK',
-          title: 'Sistem Rekod Ujian SEGAK & BMI',
-          desc: 'Paparan analisis markah ujian kecergasan fizikal kebangsaan (SEGAK) dan BMI pelajar KV Puteri daripada Google Sheet.',
-          url: CONFIG_GOOGLE_SHEETS.segakCsvUrl
-        }
-      };
-
-      const info = configs[moduleName];
-      badge.textContent = info.badge;
-      title.textContent = info.title;
-
-      const statusHtml = info.url
-        ? `<div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-medium">
-             <strong>Status Pautan:</strong> Terhubung dengan Google Sheet KV Puteri.
-           </div>`
-        : `<div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs space-y-1.5">
-             <p class="font-bold">Pautan Google Sheet Belum Ditetapkan</p>
-             <p>Tiada data dipaparkan buat masa ini. Klik butang <strong>"Tetapkan Pautan Google Sheet"</strong> di bawah untuk memasukkan pautan CSV Google Sheet KV Puteri, Temerloh.</p>
-           </div>`;
-
-      body.innerHTML = `
-        <div class="space-y-4">
-          <p class="text-sm text-slate-600 leading-relaxed">${info.desc}</p>
-          ${statusHtml}
-          <div class="border border-slate-200 rounded-xl overflow-hidden">
-            <div class="bg-slate-50 px-4 py-2.5 border-b border-slate-200 text-xs font-bold text-slate-700">
-              Pratonton Jadual Data (${moduleName})
-            </div>
-            <div class="p-6 text-center text-xs text-slate-400">
-              Menunggu muat naik / penyegerakan data daripada Google Sheet...
-            </div>
-          </div>
-        </div>
-      `;
-
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeModuleModal() {
-      const modal = document.getElementById('moduleModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    // Simpan Pautan Google Sheets & Tarik Data CSV
-    async function saveAndSyncSheets() {
-      const unitsUrl = document.getElementById('sheetUrlUnits').value.trim();
-      const attUrl = document.getElementById('sheetUrlAttendance').value.trim();
-      const segakUrl = document.getElementById('sheetUrlSegak').value.trim();
-      const takwimUrl = document.getElementById('sheetUrlTakwim').value.trim();
-
-      localStorage.setItem('kvp_units_csv', unitsUrl);
-      localStorage.setItem('kvp_attendance_csv', attUrl);
-      localStorage.setItem('kvp_segak_csv', segakUrl);
-      localStorage.setItem('kvp_takwim_csv', takwimUrl);
-
-      CONFIG_GOOGLE_SHEETS.unitsCsvUrl = unitsUrl;
-      CONFIG_GOOGLE_SHEETS.attendanceCsvUrl = attUrl;
-      CONFIG_GOOGLE_SHEETS.segakCsvUrl = segakUrl;
-      CONFIG_GOOGLE_SHEETS.takwimCsvUrl = takwimUrl;
-
-      await syncGoogleSheetsData();
-    }
-
-    // Fungsi membaca CSV daripada Google Sheets (jika pautan dimasukkan)
-    async function syncGoogleSheetsData() {
-      if (!CONFIG_GOOGLE_SHEETS.unitsCsvUrl) {
-        showToast('Sila masukkan pautan CSV Google Sheet di tab Akses Admin.');
-        return;
-      }
-
-      try {
-        showToast('Sedang menyegerak data daripada Google Sheet...');
-        const response = await fetch(CONFIG_GOOGLE_SHEETS.unitsCsvUrl);
-        const csvText = await response.text();
-        const rows = csvText.split('\n').slice(1).filter(r => r.trim() !== '');
-
-        unitsData = rows.map(row => {
-          const cols = row.split(',');
-          return {
-            kod: (cols[0] || '').trim(),
-            nama: (cols[1] || '').trim(),
-            kategori: (cols[2] || '').trim(),
-            penasihat: (cols[3] || '').trim(),
-            ahli: parseInt(cols[4] || '0', 10),
-            status: (cols[5] || 'Aktif').trim()
-          };
-        });
-
-        renderUnitsTable();
-        document.getElementById('statTotalUnits').textContent = unitsData.length;
-        const totalStudents = unitsData.reduce((sum, item) => sum + (isNaN(item.ahli) ? 0 : item.ahli), 0);
-        document.getElementById('statTotalStudents').textContent = totalStudents;
-
-        document.getElementById('sheetStatusDot').className = 'w-2.5 h-2.5 rounded-full bg-emerald-400';
-        document.getElementById('sheetStatusLabel').textContent = 'Google Sheet Terhubung';
-        document.getElementById('adminStatusBadge').textContent = 'Terhubung (Aktif)';
-        document.getElementById('adminStatusBadge').className = 'px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold';
-
-        showToast('Data Google Sheet KV Puteri berjaya dimuatkan!');
-      } catch (err) {
-        showToast('Gagal membaca CSV. Pastikan Google Sheet telah di-Publish to Web sebagai CSV.');
-      }
-    }
-
-    function resetAllData() {
-      localStorage.removeItem('kvp_units_csv');
-      localStorage.removeItem('kvp_attendance_csv');
-      localStorage.removeItem('kvp_segak_csv');
-      localStorage.removeItem('kvp_takwim_csv');
-      unitsData = [];
-      renderUnitsTable();
-      document.getElementById('statTotalStudents').textContent = '0';
-      document.getElementById('statAvgAttendance').textContent = '0%';
-      document.getElementById('statTotalUnits').textContent = '0';
-      document.getElementById('statSegakRate').textContent = '0%';
-      showToast('Semua pautan dan paparan telah ditetapkan semula.');
     }
 
     function handleAdminLogin(e) {
@@ -944,15 +1034,9 @@
 
     document.addEventListener('DOMContentLoaded', () => {
       lucide.createIcons();
-      // Isi semula input URL jika pernah disimpan
-      document.getElementById('sheetUrlUnits').value = CONFIG_GOOGLE_SHEETS.unitsCsvUrl;
-      document.getElementById('sheetUrlAttendance').value = CONFIG_GOOGLE_SHEETS.attendanceCsvUrl;
-      document.getElementById('sheetUrlSegak').value = CONFIG_GOOGLE_SHEETS.segakCsvUrl;
-      document.getElementById('sheetUrlTakwim').value = CONFIG_GOOGLE_SHEETS.takwimCsvUrl;
-
-      renderUnitsTable();
-      if (CONFIG_GOOGLE_SHEETS.unitsCsvUrl) {
-        syncGoogleSheetsData();
+      if (APPS_SCRIPT_URL) {
+        document.getElementById('appsScriptUrlInput').value = APPS_SCRIPT_URL;
+        syncAppsScriptData();
       }
     });
   </script>
