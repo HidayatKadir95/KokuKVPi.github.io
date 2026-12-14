@@ -3,143 +3,934 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KOKO CENTRAL | Kolej Vokasional Puteri</title>
-  <!-- Tailwind CSS -->
+  <title>Koko Central | Kolej Vokasional Puteri</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     body {
-      font-family: 'Inter', sans-serif;
-      background-color: #f1f5f9;
-    }
-    h1, h2, h3, .font-heading {
       font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #eef3f8;
+      color: #0f172a;
     }
-    /* Custom Scrollbar */
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
+    .sidebar-gradient {
+      background: linear-gradient(180deg, #0b2436 0%, #0d324d 55%, #114358 100%);
     }
-    ::-webkit-scrollbar-track {
-      background: #f1f5f9;
+    .hero-gradient {
+      background: linear-gradient(125deg, #0e2439 0%, #163856 50%, #244f6e 100%);
     }
-    ::-webkit-scrollbar-thumb {
-      background: #cbd5e1;
-      border-radius: 9999px;
+    .nav-active {
+      background: linear-gradient(90deg, #f3e5ab 0%, #e6d18a 100%);
+      color: #0b2436;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
     }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #94a3b8;
+    .nav-inactive {
+      color: #cbd5e1;
+      transition: all 0.2s ease;
+    }
+    .nav-inactive:hover {
+      background-color: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+    }
+    .card-hover {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.12);
     }
   </style>
 </head>
-<body class="text-slate-800 antialiased">
+<body class="min-h-screen flex flex-col lg:flex-row">
 
-  <div class="flex min-h-screen">
-    <!-- SIDEBAR (Desktop) & DRAWER (Mobile) -->
-    <div id="sidebarOverlay" onclick="toggleSidebar()" class="fixed inset-0 bg-slate-900/50 z-30 hidden lg:hidden backdrop-blur-sm"></div>
-
-    <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-72 bg-gradient-to-b from-[#0b1f3a] via-[#0e2a4d] to-[#0a223f] text-white flex flex-col justify-between transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out shadow-2xl">
+  <!-- Mobile Header -->
+  <div class="lg:hidden sidebar-gradient text-white px-4 py-3 flex items-center justify-between sticky top-0 z-40 shadow-md">
+    <div class="flex items-center gap-3">
+      <div class="w-9 h-9 rounded-xl bg-white flex items-center justify-center text-[#0b2436] font-extrabold text-sm shadow">
+        KVP
+      </div>
       <div>
-        <!-- Logo & Identiti Kolej -->
-        <div class="p-6 flex flex-col items-center text-center border-b border-white/10">
-          <div class="w-24 h-24 rounded-2xl bg-white p-2 shadow-lg flex items-center justify-center mb-4">
-            <!-- Gantikan src di bawah dengan URL logo rasmi Kolej Vokasional Puteri -->
-            <div class="w-full h-full rounded-xl border-2 border-amber-500 bg-blue-950 flex flex-col items-center justify-center text-white p-1">
-              <i data-lucide="graduation-cap" class="w-8 h-8 text-amber-400 mb-0.5"></i>
-              <span class="text-[9px] font-extrabold tracking-wider text-amber-300 leading-tight">KV PUTERI</span>
-              <span class="text-[7px] text-slate-300">KPM</span>
+        <p class="font-bold text-sm leading-tight">KOLEJ VOKASIONAL PUTERI</p>
+        <p class="text-[11px] text-amber-200">Koko Central · Sesi 2026/2027</p>
+      </div>
+    </div>
+    <button onclick="toggleMobileSidebar()" class="p-2 rounded-lg bg-white/10 hover:bg-white/20">
+      <i data-lucide="menu" class="w-5 h-5"></i>
+    </button>
+  </div>
+
+  <!-- Sidebar Kiri -->
+  <aside id="sidebar" class="sidebar-gradient text-white w-72 shrink-0 flex flex-col justify-between fixed lg:sticky top-0 left-0 h-screen z-50 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 shadow-xl">
+    <div class="p-6 overflow-y-auto">
+      <!-- Close button mobile -->
+      <div class="flex justify-end lg:hidden mb-2">
+        <button onclick="toggleMobileSidebar()" class="p-1.5 rounded-lg bg-white/10 text-slate-200">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Logo & Nama Institusi -->
+      <div class="flex flex-col items-center text-center pb-6 border-b border-white/10">
+        <div class="w-20 h-20 rounded-2xl bg-white p-2 shadow-lg flex items-center justify-center mb-3">
+          <div class="w-full h-full rounded-xl border-2 border-[#0b2436] flex flex-col items-center justify-center bg-gradient-to-b from-amber-50 to-white">
+            <i data-lucide="shield-check" class="w-8 h-8 text-[#0b2436]"></i>
+            <span class="text-[10px] font-extrabold tracking-wider text-[#0b2436] mt-0.5">KVP</span>
+          </div>
+        </div>
+        <h2 class="font-extrabold text-base tracking-tight text-white leading-snug">
+          KOLEJ VOKASIONAL PUTERI
+        </h2>
+        <p class="text-xs text-slate-300 mt-1">Temerloh, Pahang · Sesi 2026/2027</p>
+      </div>
+
+      <!-- Label Menu -->
+      <div class="mt-6 mb-3 px-3">
+        <span class="text-[11px] font-bold tracking-widest uppercase text-slate-400">
+          KOKO CENTRAL
+        </span>
+      </div>
+
+      <!-- Senarai Navigasi -->
+      <nav class="space-y-1.5" id="sidebarNav">
+        <button onclick="switchTab('utama')" data-tab="utama" class="nav-btn nav-active w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm text-left">
+          <i data-lucide="home" class="w-4 h-4 shrink-0"></i>
+          <span>Utama</span>
+        </button>
+
+        <button onclick="switchTab('sistem')" data-tab="sistem" class="nav-btn nav-inactive w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm text-left">
+          <i data-lucide="layout-grid" class="w-4 h-4 shrink-0"></i>
+          <span>Sistem Koko</span>
+        </button>
+
+        <button onclick="switchTab('statistik')" data-tab="statistik" class="nav-btn nav-inactive w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm text-left">
+          <i data-lucide="bar-chart-3" class="w-4 h-4 shrink-0"></i>
+          <span>Statistik</span>
+        </button>
+
+        <button onclick="switchTab('takwim')" data-tab="takwim" class="nav-btn nav-inactive w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm text-left">
+          <i data-lucide="calendar-days" class="w-4 h-4 shrink-0"></i>
+          <span>Takwim Koko</span>
+        </button>
+
+        <button onclick="switchTab('makluman')" data-tab="makluman" class="nav-btn nav-inactive w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm text-left">
+          <i data-lucide="bell" class="w-4 h-4 shrink-0"></i>
+          <span>Makluman & Berita</span>
+        </button>
+
+        <button onclick="switchTab('admin')" data-tab="admin" class="nav-btn nav-inactive w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm text-left">
+          <i data-lucide="shield" class="w-4 h-4 shrink-0"></i>
+          <span>Akses Admin</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Footer Sidebar -->
+    <div class="p-5 border-t border-white/10 text-xs text-slate-300">
+      <div class="flex items-center gap-2.5 bg-white/5 p-3 rounded-xl">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+        <div>
+          <p class="font-semibold text-white">Status Pelayan: Aktif</p>
+          <p class="text-[11px] text-slate-400">Unit Kokurikulum KVP</p>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Overlay Mobile -->
+  <div id="sidebarOverlay" onclick="toggleMobileSidebar()" class="fixed inset-0 bg-slate-900/50 z-40 hidden lg:hidden"></div>
+
+  <!-- Kandungan Utama -->
+  <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full">
+
+    <!-- Top Bar Info -->
+    <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-6 border-b border-slate-200/80 mb-6">
+      <div>
+        <span class="text-xs font-bold tracking-wider uppercase text-slate-500">
+          PORTAL PENGURUSAN / KOKURIKULUM
+        </span>
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <span class="text-xs font-medium text-slate-600" id="currentDateText">
+          Isnin, 14 Disember 2026
+        </span>
+        <span class="px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-bold text-[#0b2436] shadow-sm">
+          Warga KV Puteri · 2026/2027
+        </span>
+      </div>
+    </header>
+
+    <!-- ========================================== -->
+    <!-- TAB 1: UTAMA                               -->
+    <!-- ========================================== -->
+    <section id="tab-utama" class="tab-content space-y-8">
+
+      <!-- Hero Banner -->
+      <div class="hero-gradient rounded-3xl p-6 sm:p-8 lg:p-10 text-white shadow-lg relative overflow-hidden">
+        <!-- Hiasan Latar Belakang -->
+        <div class="absolute right-0 top-0 bottom-0 w-1/2 opacity-15 pointer-events-none hidden md:flex items-center justify-center">
+          <div class="w-80 h-80 rounded-full border-[24px] border-amber-300/40 -mr-20"></div>
+        </div>
+
+        <div class="relative z-10 max-w-3xl">
+          <p class="text-xs sm:text-sm font-bold tracking-widest uppercase text-amber-300 mb-2">
+            PORTAL RASMI KOKURIKULUM DIGITAL
+          </p>
+          <h1 class="text-2xl sm:text-4xl lg:text-[40px] font-extrabold tracking-tight leading-tight text-white">
+            KOKO CENTRAL<br class="hidden sm:inline" />
+            <span class="text-amber-300">KOLEJ VOKASIONAL PUTERI</span>
+          </h1>
+          <p class="text-sm sm:text-base font-semibold text-amber-100/90 mt-3">
+            Pusat Pengurusan Kokurikulum Digital Bersepadu
+          </p>
+          <p class="text-xs sm:text-sm text-slate-200 mt-2 leading-relaxed max-w-2xl">
+            Selamat datang, warga Kolej Vokasional Puteri. Akses semua sistem kokurikulum, rekod kehadiran mingguan, pelaporan aktiviti, semakan unit dan penilaian SEGAK dengan mudah melalui satu portal.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 mt-6">
+            <button onclick="switchTab('sistem')" class="px-5 py-2.5 rounded-xl bg-[#f3e5ab] hover:bg-[#ebd784] text-[#0b2436] font-bold text-sm flex items-center gap-2 shadow transition">
+              <span>Akses sistem</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </button>
+            <button onclick="showToast('Aplikasi Web Progresif (PWA) sedia dipasang pada peranti anda.')" class="px-5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-white font-semibold text-sm flex items-center gap-2 backdrop-blur-sm transition">
+              <i data-lucide="smartphone" class="w-4 h-4 text-amber-300"></i>
+              <span>Pasang Aplikasi</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bahagian Sistem Utama -->
+      <div>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+          <div>
+            <h2 class="text-xl font-extrabold text-slate-900">Sistem utama</h2>
+            <p class="text-xs sm:text-sm text-slate-500">Empat modul teras, satu pusat akses bersepadu.</p>
+          </div>
+          <div class="relative w-full sm:w-64">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input type="text" id="moduleSearchInput" onkeyup="filterModules()" placeholder="Cari sistem..." class="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#163856]" />
+          </div>
+        </div>
+
+        <!-- 4 Kad Modul Utama -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5" id="modulesGrid">
+
+          <!-- Kad 01: Kehadiran -->
+          <div class="module-card card-hover bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm flex flex-col justify-between" data-keywords="kehadiran hadir perjumpaan mingguan pelajar">
+            <div>
+              <div class="flex items-start justify-between mb-4">
+                <div class="w-12 h-12 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm">
+                  <i data-lucide="calendar-check-2" class="w-6 h-6"></i>
+                </div>
+                <span class="text-xs font-extrabold tracking-wider text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-md">
+                  01 / HADIR
+                </span>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900">Rekod Kehadiran Perjumpaan Mingguan</h3>
+              <p class="text-sm text-slate-500 mt-1.5 leading-relaxed">
+                Rekod kehadiran pelajar mengikut kohort, analisis peratusan mingguan dan semakan pengisian guru penasihat.
+              </p>
+            </div>
+            <button onclick="openModuleModal('Kehadiran')" class="mt-6 w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm flex items-center justify-between transition">
+              <span>Buka sistem</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <!-- Kad 02: Laporan -->
+          <div class="module-card card-hover bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm flex flex-col justify-between" data-keywords="laporan aktiviti dokumentasi gambar pemantauan">
+            <div>
+              <div class="flex items-start justify-between mb-4">
+                <div class="w-12 h-12 rounded-xl bg-[#1d5b96] text-white flex items-center justify-center shadow-sm">
+                  <i data-lucide="file-check-2" class="w-6 h-6"></i>
+                </div>
+                <span class="text-xs font-extrabold tracking-wider text-[#1d5b96] bg-sky-50 px-2.5 py-1 rounded-md">
+                  02 / LAPORAN
+                </span>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900">Rekod Laporan Perjumpaan Mingguan</h3>
+              <p class="text-sm text-slate-500 mt-1.5 leading-relaxed">
+                Isi laporan aktiviti mingguan, muat naik dokumentasi bergambar (OPR) dan pengesahan penyelaras unit.
+              </p>
+            </div>
+            <button onclick="openModuleModal('Laporan')" class="mt-6 w-full py-2.5 px-4 rounded-xl bg-[#1d5b96] hover:bg-[#164878] text-white font-semibold text-sm flex items-center justify-between transition">
+              <span>Buka sistem</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <!-- Kad 03: Carian Unit -->
+          <div class="module-card card-hover bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm flex flex-col justify-between" data-keywords="carian unit kokurikulum pelajar keahlian program">
+            <div>
+              <div class="flex items-start justify-between mb-4">
+                <div class="w-12 h-12 rounded-xl bg-teal-700 text-white flex items-center justify-center shadow-sm">
+                  <i data-lucide="users" class="w-6 h-6"></i>
+                </div>
+                <span class="text-xs font-extrabold tracking-wider text-teal-800 bg-teal-50 px-2.5 py-1 rounded-md">
+                  03 / UNIT
+                </span>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900">Carian Unit Kokurikulum Pelajar</h3>
+              <p class="text-sm text-slate-500 mt-1.5 leading-relaxed">
+                Semak keahlian unit beruniform, kelab & persatuan, sukan & permainan serta analisis enrolmen setiap program.
+              </p>
+            </div>
+            <button onclick="openModuleModal('Carian Unit')" class="mt-6 w-full py-2.5 px-4 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-semibold text-sm flex items-center justify-between transition">
+              <span>Buka sistem</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <!-- Kad 04: SEGAK -->
+          <div class="module-card card-hover bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm flex flex-col justify-between" data-keywords="segak bmi kecergasan fizikal pentaksiran">
+            <div>
+              <div class="flex items-start justify-between mb-4">
+                <div class="w-12 h-12 rounded-xl bg-amber-700 text-white flex items-center justify-center shadow-sm">
+                  <i data-lucide="activity" class="w-6 h-6"></i>
+                </div>
+                <span class="text-xs font-extrabold tracking-wider text-amber-800 bg-amber-50 px-2.5 py-1 rounded-md">
+                  04 / SEGAK
+                </span>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900">Rekod Ujian SEGAK & BMI</h3>
+              <p class="text-sm text-slate-500 mt-1.5 leading-relaxed">
+                Perekodan skor ujian kecergasan fizikal kebangsaan (SEGAK), indeks jisim badan (BMI) dan pelaporan pencapaian.
+              </p>
+            </div>
+            <button onclick="openModuleModal('SEGAK')" class="mt-6 w-full py-2.5 px-4 rounded-xl bg-amber-700 hover:bg-amber-800 text-white font-semibold text-sm flex items-center justify-between transition">
+              <span>Buka sistem</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Ringkasan Statistik Pantas di Utama -->
+      <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm">
+        <div class="flex items-center justify-between mb-5">
+          <div>
+            <h2 class="text-lg font-extrabold text-slate-900">Statistik kokurikulum</h2>
+            <p class="text-xs text-slate-500">Ringkasan agregat semasa Kolej Vokasional Puteri.</p>
+          </div>
+          <button onclick="showToast('Data statistik berjaya disegar semula!')" class="px-3.5 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-700 flex items-center gap-1.5 transition">
+            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+            <span>Segar semula</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
+            <p class="text-xs font-medium text-slate-500">Jumlah Pelajar Aktif</p>
+            <p class="text-2xl font-extrabold text-[#0b2436] mt-1">842</p>
+            <span class="text-[11px] font-semibold text-emerald-600">100% berdaftar unit</span>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
+            <p class="text-xs font-medium text-slate-500">Purata Kehadiran</p>
+            <p class="text-2xl font-extrabold text-indigo-700 mt-1">94.6%</p>
+            <span class="text-[11px] font-semibold text-emerald-600">+1.8% berbanding bulan lalu</span>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
+            <p class="text-xs font-medium text-slate-500">Laporan Mingguan</p>
+            <p class="text-2xl font-extrabold text-sky-700 mt-1">28 / 28</p>
+            <span class="text-[11px] font-semibold text-emerald-600">Lengkap dihantar</span>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
+            <p class="text-xs font-medium text-slate-500">Pengisian SEGAK</p>
+            <p class="text-2xl font-extrabold text-amber-700 mt-1">98.2%</p>
+            <span class="text-[11px] font-semibold text-slate-500">Fasa 2 selesai</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 2: SISTEM KOKO                         -->
+    <!-- ========================================== -->
+    <section id="tab-sistem" class="tab-content hidden space-y-6">
+      <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-100">
+          <div>
+            <h2 class="text-xl font-extrabold text-slate-900">Direktori Unit & Sistem Kokurikulum</h2>
+            <p class="text-sm text-slate-500">Senarai penuh unit beruniform, kelab persatuan, dan sukan permainan KV Puteri.</p>
+          </div>
+          <div class="flex gap-2">
+            <select id="categoryFilter" onchange="filterUnitsTable()" class="px-3.5 py-2 rounded-xl border border-slate-200 text-sm bg-slate-50 font-medium">
+              <option value="ALL">Semua Kategori</option>
+              <option value="Badan Beruniform">Badan Beruniform</option>
+              <option value="Kelab & Persatuan">Kelab & Persatuan</option>
+              <option value="Sukan & Permainan">Sukan & Permainan</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto mt-4">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 text-xs font-bold uppercase text-slate-500 bg-slate-50">
+                <th class="py-3.5 px-4">Kod</th>
+                <th class="py-3.5 px-4">Nama Unit</th>
+                <th class="py-3.5 px-4">Kategori</th>
+                <th class="py-3.5 px-4">Ketua Guru Penasihat</th>
+                <th class="py-3.5 px-4 text-center">Enrolmen</th>
+                <th class="py-3.5 px-4 text-center">Status Laporan</th>
+                <th class="py-3.5 px-4 text-right">Tindakan</th>
+              </tr>
+            </thead>
+            <tbody id="unitsTableBody" class="divide-y divide-slate-100 text-sm">
+              <!-- Diisi melalui JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 3: STATISTIK                           -->
+    <!-- ========================================== -->
+    <section id="tab-statistik" class="tab-content hidden space-y-6">
+      <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm">
+        <h2 class="text-xl font-extrabold text-slate-900">Analisis Statistik Kokurikulum & SEGAK</h2>
+        <p class="text-sm text-slate-500 mb-6">Pecahan prestasi kehadiran mengikut kategori dan taburan gred SEGAK pelajar KV Puteri.</p>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Carta Bar Kehadiran -->
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/70">
+            <h3 class="font-bold text-slate-800 mb-4 flex items-center gap-2">
+              <i data-lucide="pie-chart" class="w-4 h-4 text-indigo-600"></i>
+              <span>Peratus Kehadiran Mengikut Kategori</span>
+            </h3>
+            <div class="space-y-4">
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1">
+                  <span>Badan Beruniform (Puteri Islam, KRS, PBSM, Pandu Puteri)</span>
+                  <span class="text-indigo-700">96.2%</span>
+                </div>
+                <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden">
+                  <div class="h-full bg-indigo-600 rounded-full" style="width: 96.2%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1">
+                  <span>Kelab & Persatuan (Inovasi, Kulinari, Keusahawanan, ICT)</span>
+                  <span class="text-sky-700">94.1%</span>
+                </div>
+                <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden">
+                  <div class="h-full bg-sky-600 rounded-full" style="width: 94.1%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1">
+                  <span>Sukan & Permainan (Bola Jaring, Badminton, Bola Tampar, Olahraga)</span>
+                  <span class="text-teal-700">93.5%</span>
+                </div>
+                <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden">
+                  <div class="h-full bg-teal-600 rounded-full" style="width: 93.5%"></div>
+                </div>
+              </div>
             </div>
           </div>
-          <h2 class="font-heading font-bold text-lg tracking-tight text-white">KV Puteri</h2>
-          <p class="text-xs text-slate-300 mt-0.5">Kolej Vokasional Puteri</p>
-          <span class="mt-2 inline-block px-3 py-0.5 rounded-full text-[11px] font-medium bg-white/10 text-amber-300 border border-white/10">
-            Sesi 2026/2027
+
+          <!-- Taburan Pencapaian SEGAK -->
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/70">
+            <h3 class="font-bold text-slate-800 mb-4 flex items-center gap-2">
+              <i data-lucide="award" class="w-4 h-4 text-amber-600"></i>
+              <span>Taburan Gred Kecergasan SEGAK (842 Pelajar)</span>
+            </h3>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+              <div class="bg-white p-3.5 rounded-xl border border-slate-200">
+                <span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">Gred A</span>
+                <p class="text-2xl font-extrabold text-slate-900 mt-2">214</p>
+                <p class="text-[11px] text-slate-500">25.4% (Cemerlang)</p>
+              </div>
+              <div class="bg-white p-3.5 rounded-xl border border-slate-200">
+                <span class="text-xs font-bold text-sky-600 bg-sky-50 px-2 py-0.5 rounded">Gred B</span>
+                <p class="text-2xl font-extrabold text-slate-900 mt-2">438</p>
+                <p class="text-[11px] text-slate-500">52.0% (Baik)</p>
+              </div>
+              <div class="bg-white p-3.5 rounded-xl border border-slate-200">
+                <span class="text-xs font-bold text-amber-600 bg-amber-50 px-2 py-0.5 rounded">Gred C</span>
+                <p class="text-2xl font-extrabold text-slate-900 mt-2">162</p>
+                <p class="text-[11px] text-slate-500">19.2% (Sederhana)</p>
+              </div>
+              <div class="bg-white p-3.5 rounded-xl border border-slate-200">
+                <span class="text-xs font-bold text-rose-600 bg-rose-50 px-2 py-0.5 rounded">Gred D/E</span>
+                <p class="text-2xl font-extrabold text-slate-900 mt-2">28</p>
+                <p class="text-[11px] text-slate-500">3.4% (Intervensi)</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 4: TAKWIM KOKO                         -->
+    <!-- ========================================== -->
+    <section id="tab-takwim" class="tab-content hidden space-y-6">
+      <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+          <div>
+            <h2 class="text-xl font-extrabold text-slate-900">Takwim Kokurikulum Kolej Vokasional Puteri</h2>
+            <p class="text-sm text-slate-500">Jadual perjumpaan mingguan, kejohanan VOKTEK dan pentaksiran SEGAK.</p>
+          </div>
+          <span class="px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs font-bold">
+            Sesi Akademik 2026 / 2027
           </span>
         </div>
 
-        <!-- Menu Navigasi -->
-        <div class="px-4 py-6">
-          <p class="px-3 text-[11px] font-bold tracking-widest text-slate-400 uppercase mb-3">
-            KOKO CENTRAL
-          </p>
-          <nav class="space-y-1.5" id="navMenu">
-            <a href="#utama" onclick="setActiveNav(this)" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-sm bg-gradient-to-r from-[#f3d188] to-[#e6be6a] text-slate-900 shadow-md transition-all">
-              <i data-lucide="home" class="w-4 h-4"></i>
-              <span>Utama</span>
-            </a>
-            <a href="#sistem-koko" onclick="setActiveNav(this)" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl font-medium text-sm text-slate-300 hover:bg-white/10 hover:text-white transition-all">
-              <i data-lucide="layout-grid" class="w-4 h-4"></i>
-              <span>Sistem Koko</span>
-            </a>
-            <a href="#statistik" onclick="setActiveNav(this)" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl font-medium text-sm text-slate-300 hover:bg-white/10 hover:text-white transition-all">
-              <i data-lucide="bar-chart-2" class="w-4 h-4"></i>
-              <span>Statistik</span>
-            </a>
-            <a href="#takwim" onclick="openModal('Takwim Kokurikulum 2026/2027', 'Paparan takwim aktiviti mingguan, perkhemahan perdana, kejohanan sukan dan tarikh akhir pengisian markah PAJSK bagi Kolej Vokasional Puteri.')" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl font-medium text-sm text-slate-300 hover:bg-white/10 hover:text-white transition-all">
-              <i data-lucide="calendar" class="w-4 h-4"></i>
-              <span>Takwim Koko</span>
-            </a>
-            <a href="#makluman" onclick="openModal('Makluman & Berita Terkini', '1. Perjumpaan Unit Beruniform Minggu ke-12 akan diadakan pada hari Rabu jam 3.00 petang.<br>2. Semua guru penasihat diminta mengemas kini rekod kehadiran sebelum Jumaat.')" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl font-medium text-sm text-slate-300 hover:bg-white/10 hover:text-white transition-all">
-              <i data-lucide="bell" class="w-4 h-4"></i>
-              <span>Makluman & Berita</span>
-            </a>
-            <a href="#admin" onclick="openModal('Log Masuk Akses Admin', 'Sila masukkan ID Penyelaras Kokurikulum atau kata laluan pentadbir untuk mengurus pangkalan data pelajar dan unit.')" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl font-medium text-sm text-slate-300 hover:bg-white/10 hover:text-white transition-all">
-              <i data-lucide="shield-check" class="w-4 h-4"></i>
-              <span>Akses Admin</span>
-            </a>
-          </nav>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 text-xs font-bold uppercase text-slate-500 bg-slate-50">
+                <th class="py-3.5 px-4">Tarikh</th>
+                <th class="py-3.5 px-4">Aktiviti / Program</th>
+                <th class="py-3.5 px-4">Kategori</th>
+                <th class="py-3.5 px-4">Lokasi</th>
+                <th class="py-3.5 px-4">Status</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-sm">
+              <tr class="hover:bg-slate-50">
+                <td class="py-3.5 px-4 font-semibold text-slate-800">14 Jan 2027</td>
+                <td class="py-3.5 px-4 font-bold text-[#0b2436]">Mesyuarat Agung & Pendaftaran Unit Kokurikulum</td>
+                <td class="py-3.5 px-4">Semua Unit</td>
+                <td class="py-3.5 px-4">Dewan Seri Puteri</td>
+                <td class="py-3.5 px-4"><span class="px-2.5 py-1 rounded-full text-xs font-bold bg-sky-100 text-sky-800">Akan Datang</span></td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-3.5 px-4 font-semibold text-slate-800">11 Feb 2027</td>
+                <td class="py-3.5 px-4 font-bold text-[#0b2436]">Kejohanan Merentas Desa KVP</td>
+                <td class="py-3.5 px-4">Sukan & Rumah Sukan</td>
+                <td class="py-3.5 px-4">Padang Utama KVP</td>
+                <td class="py-3.5 px-4"><span class="px-2.5 py-1 rounded-full text-xs font-bold bg-sky-100 text-sky-800">Akan Datang</span></td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-3.5 px-4 font-semibold text-slate-800">10 Mac 2027</td>
+                <td class="py-3.5 px-4 font-bold text-[#0b2436]">Ujian SEGAK & Pengukuran BMI Fasa 1</td>
+                <td class="py-3.5 px-4">Pentaksiran SEGAK</td>
+                <td class="py-3.5 px-4">Gelanggang Tertutup</td>
+                <td class="py-3.5 px-4"><span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">Persediaan</span></td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-3.5 px-4 font-semibold text-slate-800">21 Apr 2027</td>
+                <td class="py-3.5 px-4 font-bold text-[#0b2436]">Karnival VOKTEK Peringkat Zon Pahang</td>
+                <td class="py-3.5 px-4">Sukan & Inovasi</td>
+                <td class="py-3.5 px-4">Kompleks Sukan Temerloh</td>
+                <td class="py-3.5 px-4"><span class="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-700">Dijadualkan</span></td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-3.5 px-4 font-semibold text-slate-800">18 Ogos 2027</td>
+                <td class="py-3.5 px-4 font-bold text-[#0b2436]">Perkhemahan Perdana Badan Beruniform</td>
+                <td class="py-3.5 px-4">Badan Beruniform</td>
+                <td class="py-3.5 px-4">Tapak Perkhemahan KVP</td>
+                <td class="py-3.5 px-4"><span class="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-700">Dijadualkan</span></td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
+    </section>
 
-      <!-- Footer Sidebar -->
-      <div class="p-4 border-t border-white/10 text-center">
-        <p class="text-[11px] text-slate-400">Unit Kokurikulum KV Puteri</p>
-        <p class="text-[10px] text-slate-500 mt-0.5">Versi Portal Digital 2.6</p>
+    <!-- ========================================== -->
+    <!-- TAB 5: MAKLUMAN & BERITA                   -->
+    <!-- ========================================== -->
+    <section id="tab-makluman" class="tab-content hidden space-y-6">
+      <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm">
+        <h2 class="text-xl font-extrabold text-slate-900">Makluman & Berita Terkini</h2>
+        <p class="text-sm text-slate-500 mb-6">Hebahan rasmi daripada Unit Kokurikulum Kolej Vokasional Puteri.</p>
+
+        <div class="space-y-4">
+          <article class="p-5 rounded-2xl border border-indigo-100 bg-indigo-50/40">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="px-2.5 py-0.5 rounded-md bg-indigo-600 text-white text-[11px] font-bold uppercase">Penting</span>
+              <span class="text-xs text-slate-500">14 Disember 2026</span>
+            </div>
+            <h3 class="font-bold text-base text-slate-900">Pengemaskinian Rekod PAJSK & Markah 10% Kokurikulum SVM/DVM</h3>
+            <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+              Semua Ketua Guru Penasihat diminta memastikan laporan perjumpaan mingguan dan skor SEGAK pelajar semester akhir telah disahkan sebelum 22 Disember 2026 bagi tujuan cetakan sijil.
+            </p>
+          </article>
+
+          <article class="p-5 rounded-2xl border border-slate-200 bg-white">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-[11px] font-bold uppercase">Pencapaian</span>
+              <span class="text-xs text-slate-500">08 Disember 2026</span>
+            </div>
+            <h3 class="font-bold text-base text-slate-900">Tahniah Pasukan Bola Jaring & Inovasi Kulinari KV Puteri</h3>
+            <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+              Syabas diucapkan kepada kontinjen KV Puteri atas kejayaan merangkul Pingat Emas Pertandingan Inovasi Kulinari dan Naib Johan Bola Jaring VOKTEK Kebangsaan.
+            </p>
+          </article>
+
+          <article class="p-5 rounded-2xl border border-slate-200 bg-white">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-800 text-[11px] font-bold uppercase">Pemakluman</span>
+              <span class="text-xs text-slate-500">01 Disember 2026</span>
+            </div>
+            <h3 class="font-bold text-base text-slate-900">Pakaian Rasmi Hari Rabu (Unit Beruniform)</h3>
+            <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+              Semua pelajar dan pensyarah diingatkan untuk memakai pakaian seragam lengkap unit beruniform masing-masing pada setiap hari Rabu sepanjang sesi persekolahan.
+            </p>
+          </article>
+        </div>
       </div>
-    </aside>
+    </section>
 
-    <!-- KANDUNGAN UTAMA -->
-    <div class="flex-1 flex flex-col min-w-0">
-      
-      <!-- TOP BAR -->
-      <header class="bg-white/80 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-20 px-4 sm:px-8 py-3.5">
-        <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
-          <div class="flex items-center gap-3">
-            <!-- Butang Hamburger Mobile -->
-            <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100">
-              <i data-lucide="menu" class="w-5 h-5"></i>
+    <!-- ========================================== -->
+    <!-- TAB 6: AKSES ADMIN                         -->
+    <!-- ========================================== -->
+    <section id="tab-admin" class="tab-content hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Borang Log Masuk Admin -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm lg:col-span-1">
+          <div class="w-12 h-12 rounded-xl bg-[#0b2436] text-amber-300 flex items-center justify-center mb-4">
+            <i data-lucide="lock" class="w-6 h-6"></i>
+          </div>
+          <h2 class="text-lg font-extrabold text-slate-900">Akses Penyelaras & Admin</h2>
+          <p class="text-xs text-slate-500 mt-1 mb-5">Log masuk menggunakan ID DELIMa / Kod Penyelaras KVP.</p>
+
+          <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">ID Pengguna / E-mel Rasmi</label>
+              <input type="text" id="adminId" value="admin.koko@kvputeri.edu.my" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#0b2436]" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Kata Laluan</label>
+              <input type="password" id="adminPass" value="••••••••" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#0b2436]" />
+            </div>
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-[#0b2436] hover:bg-[#153b57] text-white font-bold text-sm transition">
+              Log Masuk Panel Admin
             </button>
-            <span class="text-xs font-bold tracking-wider text-slate-500 uppercase">
-              PORTAL PENGURUSAN / KOKURIKULUM
+          </form>
+        </div>
+
+        <!-- Panel Kawalan Pantas Admin -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm lg:col-span-2">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h3 class="text-lg font-extrabold text-slate-900">Kawalan Konfigurasi Portal</h3>
+              <p class="text-xs text-slate-500">Tetapan akses pengisian data guru penasihat & penyelaras.</p>
+            </div>
+            <span id="adminStatusBadge" class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">
+              Mod Pratonton
             </span>
           </div>
 
-          <div class="flex items-center gap-3">
-            <span id="tarikhSemasa" class="text-xs sm:text-sm font-medium text-slate-600 hidden sm:inline">
-              Isnin, 14 Disember 2026
-            </span>
-            <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-sky-50 text-sky-700 border border-sky-200/80 shadow-xs">
-              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-              Warga KV Puteri • 2026
-            </span>
+          <div class="divide-y divide-slate-100">
+            <div class="py-3.5 flex items-center justify-between">
+              <div>
+                <p class="font-bold text-sm text-slate-800">Buka Pengisian Kehadiran Mingguan</p>
+                <p class="text-xs text-slate-500">Membenarkan guru penasihat merekod kehadiran semasa.</p>
+              </div>
+              <input type="checkbox" checked onchange="showToast('Tetapan kehadiran dikemas kini.')" class="w-5 h-5 accent-[#0b2436] cursor-pointer" />
+            </div>
+
+            <div class="py-3.5 flex items-center justify-between">
+              <div>
+                <p class="font-bold text-sm text-slate-800">Buka Modul Pemarkahan SEGAK Fasa 2</p>
+                <p class="text-xs text-slate-500">Akses kemasukan skor ujian kecergasan dan BMI pelajar.</p>
+              </div>
+              <input type="checkbox" checked onchange="showToast('Tetapan modul SEGAK dikemas kini.')" class="w-5 h-5 accent-[#0b2436] cursor-pointer" />
+            </div>
+
+            <div class="py-3.5 flex items-center justify-between">
+              <div>
+                <p class="font-bold text-sm text-slate-800">Benarkan Muat Turun Slip Unit Pelajar</p>
+                <p class="text-xs text-slate-500">Pelajar boleh menyemak dan mencetak maklumat keahlian unit.</p>
+              </div>
+              <input type="checkbox" checked onchange="showToast('Tetapan carian unit dikemas kini.')" class="w-5 h-5 accent-[#0b2436] cursor-pointer" />
+            </div>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-slate-100 flex flex-wrap gap-3">
+            <button onclick="showToast('Fail sandaran CSV semua unit berjaya dijana!')" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold flex items-center gap-2 transition">
+              <i data-lucide="download" class="w-4 h-4"></i>
+              <span>Eksport Data Keseluruhan (CSV)</span>
+            </button>
           </div>
         </div>
-      </header>
+      </div>
+    </section>
 
-      <!-- MAIN BODY -->
-      <main class="flex-1 px-4 sm:px-8 py-6 sm:py-8 max-w-6xl w-full mx-auto space-y-8">
-        
-        <!-- HERO BANNER -->
-        <section id="utama" class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#0b1e38] via-[#122e52] to-[#1a3e6c] text-white shadow-xl">
-          <!-- Latar Belakang Gambar Bangunan Kolej (Overlay) -->
-          <div class="absolute inset-0 opacity-25 mix-blend-luminosity bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1400&q=80');"></div>
-          <div class="absolute inset-0 bg-gradient-to-r from-[#0b1e38] via-[#0b1e38]/90 to-transparent"></div>
+  </main>
 
-          <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 p-6 sm:p-10 items-center">
-            <!-- Kiri: Teks & Butang -->
-            <div class="lg:col-span-7 space-y-4">
-              <p class="text-xs font-bold tracking-widest text-amber-300 uppercase">
-                KOLEJ V
+  <!-- Modal Interaktif untuk 4 Kad Modul Utama -->
+  <div id="moduleModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-2xl border border-slate-200 animate-fadeIn">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+        <div>
+          <span id="modalBadge" class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded bg-indigo-50 text-indigo-700">MODUL</span>
+          <h3 id="modalTitle" class="text-xl font-extrabold text-slate-900 mt-1">Tajuk Modul</h3>
+        </div>
+        <button onclick="closeModuleModal()" class="p-2 rounded-xl hover:bg-slate-100 text-slate-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="modalBody" class="py-5 text-sm text-slate-600 max-h-[65vh] overflow-y-auto">
+        <!-- Kandungan dinamik mengikut modul -->
+      </div>
+      <div class="pt-4 border-t border-slate-100 flex justify-end gap-2">
+        <button onclick="closeModuleModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 hover:bg-slate-50">
+          Tutup
+        </button>
+        <button onclick="showToast('Rekod berjaya disimpan ke pangkalan data KVP!'); closeModuleModal();" class="px-4 py-2 rounded-xl bg-[#0b2436] text-white text-xs font-bold hover:bg-[#163856]">
+          Simpan / Sahkan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 bg-[#0b2436] text-white px-4 py-3 rounded-xl shadow-lg text-xs font-semibold flex items-center gap-2.5 transform translate-y-20 opacity-0 transition-all duration-300 z-50">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toastMsg">Notifikasi</span>
+  </div>
+
+  <script>
+    // Data Contoh Unit Kokurikulum KV Puteri
+    const unitsData = [
+      { kod: 'BB01', nama: 'Pergerakan Puteri Islam Malaysia (PPIM)', kategori: 'Badan Beruniform', penasihat: 'Pn. Norazlina binti Ahmad', ahli: 128, status: 'Lengkap' },
+      { kod: 'BB02', nama: 'Kadet Remaja Sekolah (KRS)', kategori: 'Badan Beruniform', penasihat: 'En. Mohd Hafiz bin Ramli', ahli: 115, status: 'Lengkap' },
+      { kod: 'BB03', nama: 'Bulan Sabit Merah Malaysia (PBSM)', kategori: 'Badan Beruniform', penasihat: 'Pn. Siti Mariam binti Osman', ahli: 98, status: 'Lengkap' },
+      { kod: 'KP01', nama: 'Kelab Seni Kulinari & Pastri', kategori: 'Kelab & Persatuan', penasihat: 'Pn. Farah Wahida binti Zainal', ahli: 110, status: 'Lengkap' },
+      { kod: 'KP02', nama: 'Kelab Inovasi & Reka Cipta Vokasional', kategori: 'Kelab & Persatuan', penasihat: 'Ts. Amirul Hakim bin Salleh', ahli: 94, status: 'Lengkap' },
+      { kod: 'SP01', nama: 'Kelab Bola Jaring KV Puteri', kategori: 'Sukan & Permainan', penasihat: 'Cik Nurul Izzati binti Yusof', ahli: 102, status: 'Lengkap' },
+      { kod: 'SP02', nama: 'Kelab Badminton & Skuasy', kategori: 'Sukan & Permainan', penasihat: 'Pn. Kavitha a/p Subramaniam', ahli: 95, status: 'Lengkap' }
+    ];
+
+    // Papar jadual unit
+    function renderUnitsTable(filter = 'ALL') {
+      const tbody = document.getElementById('unitsTableBody');
+      tbody.innerHTML = '';
+      const filtered = filter === 'ALL' ? unitsData : unitsData.filter(u => u.kategori === filter);
+
+      filtered.forEach(unit => {
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-50 transition';
+        tr.innerHTML = `
+          <td class="py-3.5 px-4 font-bold text-slate-700">${unit.kod}</td>
+          <td class="py-3.5 px-4 font-bold text-[#0b2436]">${unit.nama}</td>
+          <td class="py-3.5 px-4 text-slate-600">${unit.kategori}</td>
+          <td class="py-3.5 px-4 text-slate-600">${unit.penasihat}</td>
+          <td class="py-3.5 px-4 text-center font-bold">${unit.ahli}</td>
+          <td class="py-3.5 px-4 text-center">
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">${unit.status}</span>
+          </td>
+          <td class="py-3.5 px-4 text-right">
+            <button onclick="showToast('Memaparkan senarai ahli ${unit.nama}')" class="text-xs font-bold text-indigo-600 hover:underline">Lihat Senarai</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function filterUnitsTable() {
+      const val = document.getElementById('categoryFilter').value;
+      renderUnitsTable(val);
+    }
+
+    // Tukar Tab Navigasi Sidebar
+    function switchTab(tabName) {
+      // Sembunyikan semua tab
+      document.querySelectorAll('.tab-content').forEach(sec => sec.classList.add('hidden'));
+      // Papar tab pilihan
+      const activeSection = document.getElementById('tab-' + tabName);
+      if (activeSection) activeSection.classList.remove('hidden');
+
+      // Kemas kini gaya butang navigasi
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.tab === tabName) {
+          btn.classList.remove('nav-inactive');
+          btn.classList.add('nav-active');
+        } else {
+          btn.classList.remove('nav-active');
+          btn.classList.add('nav-inactive');
+        }
+      });
+
+      // Tutup sidebar di mobile selepas klik
+      if (window.innerWidth < 1024) {
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('sidebarOverlay');
+        sidebar.classList.add('-translate-x-full');
+        overlay.classList.add('hidden');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Toggle Mobile Sidebar
+    function toggleMobileSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      const overlay = document.getElementById('sidebarOverlay');
+      sidebar.classList.toggle('-translate-x-full');
+      overlay.classList.toggle('hidden');
+    }
+
+    // Carian Pantas Kad Modul
+    function filterModules() {
+      const q = document.getElementById('moduleSearchInput').value.toLowerCase();
+      document.querySelectorAll('.module-card').forEach(card => {
+        const text = (card.innerText + ' ' + card.dataset.keywords).toLowerCase();
+        card.style.display = text.includes(q) ? 'flex' : 'none';
+      });
+    }
+
+    // Modal 4 Modul Utama
+    function openModuleModal(moduleName) {
+      const modal = document.getElementById('moduleModal');
+      const badge = document.getElementById('modalBadge');
+      const title = document.getElementById('modalTitle');
+      const body = document.getElementById('modalBody');
+
+      if (moduleName === 'Kehadiran') {
+        badge.textContent = '01 / HADIR';
+        title.textContent = 'Rekod Kehadiran Perjumpaan Mingguan';
+        body.innerHTML = `
+          <div class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Pilih Unit Kokurikulum</label>
+                <select class="w-full p-2.5 rounded-xl border border-slate-200 text-sm">
+                  <option>Pergerakan Puteri Islam Malaysia (PPIM)</option>
+                  <option>Kadet Remaja Sekolah (KRS)</option>
+                  <option>Kelab Seni Kulinari & Pastri</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Perjumpaan Ke-</label>
+                <input type="number" value="12" class="w-full p-2.5 rounded-xl border border-slate-200 text-sm" />
+              </div>
+            </div>
+            <table class="w-full text-left border border-slate-200 rounded-xl overflow-hidden text-xs">
+              <thead class="bg-slate-50 font-bold text-slate-600">
+                <tr>
+                  <th class="p-2.5">Nama Pelajar</th>
+                  <th class="p-2.5">Program</th>
+                  <th class="p-2.5 text-center">Hadir</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr><td class="p-2.5 font-semibold">Nur Aina Syahirah binti Azman</td><td class="p-2.5">2 DVM Seni Kulinari</td><td class="p-2.5 text-center"><input type="checkbox" checked /></td></tr>
+                <tr><td class="p-2.5 font-semibold">Siti Khadijah binti Roslan</td><td class="p-2.5">2 DVM Fesyen & Pembuatan Pakaian</td><td class="p-2.5 text-center"><input type="checkbox" checked /></td></tr>
+                <tr><td class="p-2.5 font-semibold">Alya Batrisyia binti Kamarul</td><td class="p-2.5">1 SVM Kosmetologi</td><td class="p-2.5 text-center"><input type="checkbox" checked /></td></tr>
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else if (moduleName === 'Laporan') {
+        badge.textContent = '02 / LAPORAN';
+        title.textContent = 'Borang Laporan Aktiviti Mingguan (OPR)';
+        body.innerHTML = `
+          <div class="space-y-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Tajuk Aktiviti</label>
+              <input type="text" value="Latihan Kawad Kaki & Pertolongan Cemas Asas" class="w-full p-2.5 rounded-xl border border-slate-200 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Ringkasan Pelaksanaan</label>
+              <textarea rows="3" class="w-full p-2.5 rounded-xl border border-slate-200 text-sm">Pelajar didedahkan dengan asas balutan luka anduh besar serta formasi kawad kaki statik di Dataran Ilmu KVP.</textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Impak / Pencapaian</label>
+              <input type="text" value="96% pelajar menguasai teknik ikatan buku sila dan anduh dengan tepat." class="w-full p-2.5 rounded-xl border border-slate-200 text-sm" />
+            </div>
+          </div>
+        `;
+      } else if (moduleName === 'Carian Unit') {
+        badge.textContent = '03 / UNIT';
+        title.textContent = 'Semakan Keahlian Unit Kokurikulum Pelajar';
+        body.innerHTML = `
+          <div class="space-y-4">
+            <div class="p-4 rounded-xl bg-teal-50 border border-teal-200">
+              <p class="text-xs font-bold text-teal-800">Contoh Rekod Pelajar: NURUL IMAN BINTI ZULKIFLI (080512-06-XXXX)</p>
+              <p class="text-xs text-teal-700 mt-0.5">Program: 2 SVM Teknologi Bakeri & Pastri</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+              <div class="p-3 rounded-xl border border-slate-200 bg-slate-50">
+                <span class="text-slate-400 font-bold">BADAN BERUNIFORM</span>
+                <p class="font-extrabold text-slate-800 mt-1">Puteri Islam (PPIM)</p>
+                <p class="text-emerald-600 font-semibold mt-0.5">Jawatan: Setiausaha</p>
+              </div>
+              <div class="p-3 rounded-xl border border-slate-200 bg-slate-50">
+                <span class="text-slate-400 font-bold">KELAB & PERSATUAN</span>
+                <p class="font-extrabold text-slate-800 mt-1">Kelab Inovasi KVP</p>
+                <p class="text-emerald-600 font-semibold mt-0.5">Jawatan: AJK Tingkatan</p>
+              </div>
+              <div class="p-3 rounded-xl border border-slate-200 bg-slate-50">
+                <span class="text-slate-400 font-bold">SUKAN & PERMAINAN</span>
+                <p class="font-extrabold text-slate-800 mt-1">Bola Jaring</p>
+                <p class="text-emerald-600 font-semibold mt-0.5">Wakil Kolej (VOKTEK)</p>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (moduleName === 'SEGAK') {
+        badge.textContent = '04 / SEGAK';
+        title.textContent = 'Rekod Ujian Kecergasan SEGAK & BMI';
+        body.innerHTML = `
+          <div class="space-y-3">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+              <div class="p-3 rounded-xl bg-amber-50 border border-amber-200">
+                <span class="text-amber-800 font-bold">BMI Semasa</span>
+                <p class="text-lg font-extrabold text-slate-900 mt-1">20.4</p>
+                <span class="text-emerald-700 font-semibold">Normal</span>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                <span class="text-slate-500 font-bold">Naik Turun Bangku</span>
+                <p class="text-lg font-extrabold text-slate-900 mt-1">4 Skor</p>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                <span class="text-slate-500 font-bold">Tekan Tubi</span>
+                <p class="text-lg font-extrabold text-slate-900 mt-1">5 Skor</p>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                <span class="text-slate-500 font-bold">Gred Keseluruhan</span>
+                <p class="text-lg font-extrabold text-emerald-700 mt-1">Gred A</p>
+              </div>
+            </div>
+            <p class="text-xs text-slate-500">Status Pentaksiran: Disahkan oleh Pensyarah Pendidikan Jasmani & Kesihatan KV Puteri.</p>
+          </div>
+        `;
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModuleModal() {
+      const modal = document.getElementById('moduleModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Simulasi Log Masuk Admin
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const badge = document.getElementById('adminStatusBadge');
+      badge.textContent = 'Log Masuk Aktif (Admin)';
+      badge.className = 'px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold';
+      showToast('Berjaya log masuk sebagai Penyelaras Kokurikulum KV Puteri.');
+    }
+
+    // Toast Notifikasi
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = message;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 3000);
+    }
+
+    // Inisialisasi
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      renderUnitsTable();
+    });
+  </script>
+</body>
+</html>
