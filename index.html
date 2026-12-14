@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KOKO CENTRAL | Kolej Vokasional Puteri</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f1f5f9;
+    }
+    h1, h2, h3, .font-heading {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased">
+
+  <div class="flex min-h-screen">
+    <!-- SIDEBAR (Desktop) & DRAWER (Mobile) -->
+    <div id="sidebarOverlay" onclick="toggleSidebar()" class="fixed inset-0 bg-slate-900/50 z-30 hidden lg:hidden backdrop-blur-sm"></div>
+
+    <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-72 bg-gradient-to-b from-[#0b1f3a] via-[#0e2a4d] to-[#0a223f] text-white flex flex-col justify-between transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out shadow-2xl">
+      <div>
+        <!-- Logo & Identiti Kolej -->
+        <div class="p-6 flex flex-col items-center text-center border-b border-white/10">
+          <div class="w-24 h-24 rounded-2xl bg-white p-2 shadow-lg flex items-center justify-center mb-4">
+            <!-- Gantikan src di bawah dengan URL logo rasmi Kolej Vokasional Puteri -->
+            <div class="w-full h-full rounded-xl border-2 border-amber-500 bg-blue-950 flex flex-col items-center justify-center text-white p-1">
+              <i data-lucide="graduation-cap" class="w-8 h-8 text-amber-400 mb-0.5"></i>
+              <span class="text-[9px] font-extrabold tracking-wider text-amber-300 leading-tight">KV PUTERI</span>
+              <span class="text-[7px] text-slate-300">KPM</span>
+            </div>
+          </div>
+          <h2 class="font-heading font-bold text-lg tracking-tight text-white">KV Puteri</h2>
+          <p class="text-xs text-slate-300 mt-0.5">Kolej Vokasional Puteri</p>
+          <span class="mt-2 inline-block px-3 py-0.5 rounded-full text-[11px] font-medium bg-white/10 text-amber-300 border border-white/10">
+            Sesi 2026/2027
+          </span>
+        </div>
+
+        <!-- Menu Navigasi -->
+        <div class="px-4 py-6">
+          <p class="px-3 text-[11px] font-bold tracking-widest text-slate-400 uppercase mb-3">
+            KOKO CENTRAL
+          </p>
+          <nav class="space-y-1.5" id="navMenu">
+            <a href="#utama" onclick="setActiveNav(this)" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-sm bg-gradient-to-r from-[#f3d188] to-[#e6be6a] text-slate-900 shadow-md transition-all">
+              <i data-lucide="home" class="w-4 h-4"></i>
+              <span>Utama</span>
+            </a>
+            <a href="#sistem-koko" onclick="setActiveNav(this)" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl font-medium text-sm text-slate-300 hover:bg-white/10 hover:text-white transition-all">
+              <i data-lucide="layout-grid" class="w-4 h-4"></i>
+              <span>Sistem Koko</span>
+            </a>
+            <a href="#statistik" onclick="setActiveNav(this)" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl font-medium text-sm text-slate-300 hover:bg-white/10 hover:text-white transition-all">
+              <i data-lucide="bar-chart-2" class="w-4 h-4"></i>
+              <span>Statistik</span>
+            </a>
+            <a href="#takwim" onclick="openModal('Takwim Kokurikulum 2026/2027', 'Paparan takwim aktiviti mingguan, perkhemahan perdana, kejohanan sukan dan tarikh akhir pengisian markah PAJSK bagi Kolej Vokasional Puteri.')" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl font-medium text-sm text-slate-300 hover:bg-white/10 hover:text-white transition-all">
+              <i data-lucide="calendar" class="w-4 h-4"></i>
+              <span>Takwim Koko</span>
+            </a>
+            <a href="#makluman" onclick="openModal('Makluman & Berita Terkini', '1. Perjumpaan Unit Beruniform Minggu ke-12 akan diadakan pada hari Rabu jam 3.00 petang.<br>2. Semua guru penasihat diminta mengemas kini rekod kehadiran sebelum Jumaat.')" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl font-medium text-sm text-slate-300 hover:bg-white/10 hover:text-white transition-all">
+              <i data-lucide="bell" class="w-4 h-4"></i>
+              <span>Makluman & Berita</span>
+            </a>
+            <a href="#admin" onclick="openModal('Log Masuk Akses Admin', 'Sila masukkan ID Penyelaras Kokurikulum atau kata laluan pentadbir untuk mengurus pangkalan data pelajar dan unit.')" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl font-medium text-sm text-slate-300 hover:bg-white/10 hover:text-white transition-all">
+              <i data-lucide="shield-check" class="w-4 h-4"></i>
+              <span>Akses Admin</span>
+            </a>
+          </nav>
+        </div>
+      </div>
+
+      <!-- Footer Sidebar -->
+      <div class="p-4 border-t border-white/10 text-center">
+        <p class="text-[11px] text-slate-400">Unit Kokurikulum KV Puteri</p>
+        <p class="text-[10px] text-slate-500 mt-0.5">Versi Portal Digital 2.6</p>
+      </div>
+    </aside>
+
+    <!-- KANDUNGAN UTAMA -->
+    <div class="flex-1 flex flex-col min-w-0">
+      
+      <!-- TOP BAR -->
+      <header class="bg-white/80 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-20 px-4 sm:px-8 py-3.5">
+        <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <!-- Butang Hamburger Mobile -->
+            <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100">
+              <i data-lucide="menu" class="w-5 h-5"></i>
+            </button>
+            <span class="text-xs font-bold tracking-wider text-slate-500 uppercase">
+              PORTAL PENGURUSAN / KOKURIKULUM
+            </span>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <span id="tarikhSemasa" class="text-xs sm:text-sm font-medium text-slate-600 hidden sm:inline">
+              Isnin, 14 Disember 2026
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-sky-50 text-sky-700 border border-sky-200/80 shadow-xs">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+              Warga KV Puteri • 2026
+            </span>
+          </div>
+        </div>
+      </header>
+
+      <!-- MAIN BODY -->
+      <main class="flex-1 px-4 sm:px-8 py-6 sm:py-8 max-w-6xl w-full mx-auto space-y-8">
+        
+        <!-- HERO BANNER -->
+        <section id="utama" class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#0b1e38] via-[#122e52] to-[#1a3e6c] text-white shadow-xl">
+          <!-- Latar Belakang Gambar Bangunan Kolej (Overlay) -->
+          <div class="absolute inset-0 opacity-25 mix-blend-luminosity bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1400&q=80');"></div>
+          <div class="absolute inset-0 bg-gradient-to-r from-[#0b1e38] via-[#0b1e38]/90 to-transparent"></div>
+
+          <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 p-6 sm:p-10 items-center">
+            <!-- Kiri: Teks & Butang -->
+            <div class="lg:col-span-7 space-y-4">
+              <p class="text-xs font-bold tracking-widest text-amber-300 uppercase">
+                KOLEJ V
